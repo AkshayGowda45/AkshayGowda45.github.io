@@ -1,391 +1,197 @@
-/* =========================================
-   PREMIUM FUNKY PROJECTS SECTION
-========================================= */
+/* ===== FUNKY PROFILE PHOTO SECTION ===== */
 
-.projects-section {
+.profile-wrap {
     position: relative;
-    padding: 110px 0;
-    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 430px;
+    isolation: isolate;
 }
 
-/* Background glow */
-
-.projects-section::before {
-    content: "";
-    position: absolute;
-    width: 400px;
-    height: 400px;
-    background: rgba(99, 102, 241, 0.10);
-    filter: blur(120px);
-    top: 10%;
-    left: -180px;
-    pointer-events: none;
-}
-
-.projects-section::after {
+/* Neon animated background */
+.profile-wrap::before {
     content: "";
     position: absolute;
     width: 350px;
     height: 350px;
-    background: rgba(6, 182, 212, 0.08);
-    filter: blur(120px);
-    bottom: 0;
-    right: -150px;
-    pointer-events: none;
-}
-
-/* Heading */
-
-.projects-heading {
-    position: relative;
-    z-index: 1;
-    text-align: center;
-    margin-bottom: 65px;
-}
-
-.projects-heading .label {
-    display: inline-block;
-    color: var(--accent);
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    padding: 9px 18px;
-    border: 1px solid rgba(99, 102, 241, .3);
-    border-radius: 30px;
-    background: rgba(99, 102, 241, .08);
-}
-
-.projects-heading h2 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(34px, 5vw, 52px);
-    font-weight: 800;
-    margin: 20px 0 12px;
-    letter-spacing: -1.5px;
-    background: linear-gradient(
-        100deg,
-        var(--accent),
-        #a78bfa,
-        #22d3ee
+    border-radius: 50%;
+    background: conic-gradient(
+        #00f5ff,
+        #8b5cf6,
+        #ff3cac,
+        #00f5ff
     );
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    filter: blur(65px);
+    opacity: 0.28;
+    animation: neonPulse 5s ease-in-out infinite alternate;
+    z-index: -1;
 }
 
-.projects-heading p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.8;
+@keyframes neonPulse {
+    from {
+        transform: scale(0.85) rotate(0deg);
+        opacity: 0.2;
+    }
+    to {
+        transform: scale(1.15) rotate(180deg);
+        opacity: 0.4;
+    }
 }
 
-/* Project grid */
-
-.projects-grid {
+/* Square photo frame */
+.profile-orbit {
     position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px;
-}
-
-/* Project card */
-
-.project-card {
-    position: relative;
-    padding: 32px;
-    min-height: 320px;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-
-    background: linear-gradient(
-        145deg,
-        rgba(99, 102, 241, .08),
-        var(--card) 45%,
-        rgba(6, 182, 212, .04)
-    );
-
-    border: 1px solid var(--border);
+    width: 310px;
+    height: 370px;
+    padding: 5px;
     border-radius: 24px;
-
-    transition:
-        transform .4s ease,
-        border-color .4s ease,
-        box-shadow .4s ease;
-}
-
-/* Animated gradient border effect */
-
-.project-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-
     background: linear-gradient(
         135deg,
-        transparent,
-        rgba(129, 140, 248, .5),
-        rgba(34, 211, 238, .4),
-        transparent
+        #00f5ff,
+        #8b5cf6,
+        #ff3cac,
+        #00f5ff
     );
-
-    -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-
-    opacity: 0;
-    transition: opacity .4s ease;
-    pointer-events: none;
-}
-
-/* Card glow */
-
-.project-card::after {
-    content: "";
-    position: absolute;
-    width: 200px;
-    height: 200px;
-    top: -100px;
-    right: -80px;
-
-    background: rgba(99, 102, 241, .18);
-    filter: blur(75px);
-
-    opacity: .5;
-    transition: .4s;
-    pointer-events: none;
-}
-
-.project-card:hover {
-    transform: translateY(-10px);
-    border-color: rgba(129, 140, 248, .7);
-
+    background-size: 300% 300%;
+    animation: gradientMove 5s ease infinite;
     box-shadow:
-        0 20px 50px rgba(0, 0, 0, .2),
-        0 0 30px rgba(99, 102, 241, .10);
+        0 0 20px rgba(0, 245, 255, 0.3),
+        0 0 55px rgba(139, 92, 246, 0.25);
+    transition: 0.4s ease;
 }
 
-.project-card:hover::before {
-    opacity: 1;
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 
-.project-card:hover::after {
-    opacity: 1;
-    transform: scale(1.5);
+.profile-orbit:hover {
+    transform: translateY(-10px) rotate(-2deg);
+    box-shadow:
+        0 0 30px rgba(0, 245, 255, 0.5),
+        0 0 80px rgba(139, 92, 246, 0.4);
 }
 
-/* Top section */
-
-.project-top {
+/* Photo container */
+.profile-inner {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 4px solid var(--bg);
+    background: #111827;
     position: relative;
-    z-index: 1;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    margin-bottom: 26px;
 }
 
-.project-icon {
-    width: 58px;
-    height: 58px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 18px;
-
-    background: linear-gradient(
-        135deg,
-        rgba(99, 102, 241, .22),
-        rgba(34, 211, 238, .12)
-    );
-
-    border: 1px solid rgba(129, 140, 248, .3);
-
-    color: var(--accent);
-    font-size: 25px;
-
-    box-shadow: 0 5px 25px rgba(99, 102, 241, .12);
-
-    transition: .4s;
+.profile-inner img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.6s ease;
 }
 
-.project-card:hover .project-icon {
-    transform: rotate(-8deg) scale(1.1);
-    box-shadow: 0 8px 25px rgba(99, 102, 241, .25);
+.profile-orbit:hover .profile-inner img {
+    transform: scale(1.06);
 }
 
-.project-number {
-    color: var(--muted);
+/* Initials fallback */
+.profile-fallback {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 12px;
+    font-size: 80px;
     font-weight: 800;
+    color: #00f5ff;
+    letter-spacing: -5px;
+}
 
-    padding: 8px 13px;
+/* Floating technology badges */
+.float-card {
+    position: absolute;
+    padding: 13px 17px;
+    border: 1px solid rgba(0, 245, 255, 0.35);
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(15px);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    animation: floatBadge 3s ease-in-out infinite;
+    z-index: 2;
+}
+
+.float-card i {
+    color: #00f5ff;
+    margin-right: 7px;
+}
+
+.float-one {
+    top: 15%;
+    left: -12%;
+}
+
+.float-two {
+    bottom: 15%;
+    right: -12%;
+    animation-delay: 1.2s;
+}
+
+@keyframes floatBadge {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+/* Small decorative label */
+.profile-label {
+    position: absolute;
+    bottom: 4%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 15px;
     border-radius: 30px;
-
-    background: rgba(128, 128, 128, .08);
-    border: 1px solid var(--border);
-}
-
-/* Project title */
-
-.project-card h3 {
-    position: relative;
-    z-index: 1;
-
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 21px;
-    font-weight: 800;
-    line-height: 1.4;
-
-    margin-bottom: 14px;
-    letter-spacing: -.4px;
-
-    transition: color .3s ease;
-}
-
-.project-card:hover h3 {
-    color: var(--accent);
-}
-
-/* Description */
-
-.project-card > p {
-    position: relative;
-    z-index: 1;
-
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.9;
-
-    margin-bottom: 25px;
-}
-
-/* Technology badges */
-
-.project-tech {
-    position: relative;
-    z-index: 1;
-
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-
-    margin-top: auto;
-    margin-bottom: 25px;
-}
-
-.project-tech span {
-    padding: 7px 12px;
-
-    border-radius: 8px;
-
-    background: rgba(99, 102, 241, .09);
-    border: 1px solid rgba(129, 140, 248, .18);
-
-    color: var(--accent);
-
+    background: rgba(0, 245, 255, 0.12);
+    border: 1px solid rgba(0, 245, 255, 0.4);
+    color: #00f5ff;
     font-size: 10px;
     font-weight: 800;
-    letter-spacing: .3px;
-
-    transition: .3s;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    backdrop-filter: blur(10px);
 }
 
-.project-tech span:hover {
-    background: rgba(99, 102, 241, .2);
-    transform: translateY(-3px);
-}
-
-/* Footer */
-
-.project-footer {
-    position: relative;
-    z-index: 1;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-}
-
-.project-type {
-    color: var(--muted);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .4px;
-}
-
-/* GitHub / Live Demo link */
-
-.project-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-
-    color: var(--accent);
-
-    font-size: 12px;
-    font-weight: 900;
-
-    transition: .3s;
-}
-
-.project-link i {
-    font-size: 15px;
-}
-
-.project-link:hover {
-    gap: 15px;
-    color: #22d3ee;
-}
-
-/* Responsive */
-
-@media (max-width: 900px) {
-    .projects-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
+/* Mobile responsive */
+@media (max-width: 720px) {
+    .profile-wrap {
+        min-height: 370px;
     }
 
-    .project-card {
-        padding: 25px;
+    .profile-orbit {
+        width: 245px;
+        height: 295px;
+    }
+
+    .float-one {
+        left: -3%;
+    }
+
+    .float-two {
+        right: -3%;
     }
 }
 
-@media (max-width: 650px) {
-    .projects-section {
-        padding: 75px 0;
+@media (max-width: 420px) {
+    .profile-orbit {
+        width: 215px;
+        height: 265px;
     }
 
-    .projects-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .projects-heading {
-        text-align: left;
-        margin-bottom: 40px;
-    }
-
-    .project-card {
-        padding: 25px;
-        min-height: 300px;
-    }
-
-    .project-card h3 {
-        font-size: 19px;
+    .float-card {
+        font-size: 9px;
+        padding: 10px 11px;
     }
 }
