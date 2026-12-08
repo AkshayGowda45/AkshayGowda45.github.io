@@ -3,1101 +3,1578 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Akshay Gowda A M | AI & Data Engineer Portfolio">
+<meta name="description" content="Akshay Gowda A M - AI & Data Engineer Portfolio. Python, SQL, PySpark, Databricks, AWS, BigQuery and Analytics.">
+<meta name="theme-color" content="#080d1a">
+
 <title>Akshay Gowda A M | AI & Data Engineer</title>
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
 :root {
-  --bg:#080b14;
-  --panel:rgba(18,25,42,.85);
-  --text:#f3f6ff;
-  --muted:#9aa8c1;
-  --blue:#71b7ff;
-  --cyan:#63e5d2;
-  --violet:#a78bfa;
-  --line:rgba(164,184,221,.14);
+    --bg: #080d1a;
+    --surface: #101827;
+    --card: #111d30;
+    --text: #f1f5f9;
+    --muted: #9baac0;
+    --accent: #60a5fa;
+    --accent2: #818cf8;
+    --border: rgba(148,163,184,.14);
+    --shadow: 0 15px 45px rgba(0,0,0,.2);
 }
 
-* {box-sizing:border-box;margin:0;padding:0}
+body.light {
+    --bg: #f5f7fc;
+    --surface: #ffffff;
+    --card: #ffffff;
+    --text: #172033;
+    --muted: #64748b;
+    --accent: #2563eb;
+    --accent2: #6366f1;
+    --border: rgba(15,23,42,.1);
+    --shadow: 0 15px 45px rgba(15,23,42,.07);
+}
 
-html {scroll-behavior:smooth;scroll-padding-top:90px}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
 
 body {
-  background:var(--bg);
-  color:var(--text);
-  font-family:'DM Sans',sans-serif;
-  line-height:1.7;
-  overflow-x:hidden;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    transition: background .3s, color .3s;
 }
 
-body:before {
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:-1;
-  background:
-    radial-gradient(ellipse at 15% 8%,rgba(58,112,207,.2),transparent 35%),
-    radial-gradient(ellipse at 88% 28%,rgba(126,82,214,.15),transparent 32%),
-    radial-gradient(ellipse at 55% 90%,rgba(42,174,168,.1),transparent 30%);
+a {
+    text-decoration: none;
+    color: inherit;
 }
 
-a {text-decoration:none;color:inherit}
+.container {
+    width: min(1120px, 88%);
+    margin: auto;
+}
 
-.container {width:min(1160px,91%);margin:auto}
+section {
+    padding: 95px 0;
+    scroll-margin-top: 80px;
+}
 
-h1,h2,h3 {font-family:'Space Grotesk',sans-serif}
+.section-heading {
+    margin-bottom: 45px;
+}
+
+.section-heading .label {
+    color: var(--accent);
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.section-heading h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(30px, 4vw, 42px);
+    margin-top: 10px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 8px;
+}
 
 /* NAVIGATION */
 
 header {
-  position:fixed;
-  top:0;
-  width:100%;
-  z-index:100;
-  background:rgba(8,11,20,.85);
-  backdrop-filter:blur(18px);
-  border-bottom:1px solid var(--line);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(8,13,26,.88);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
 }
 
-nav {
-  height:75px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+body.light header {
+    background: rgba(255,255,255,.9);
+}
+
+.navbar {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .logo {
-  font-size:22px;
-  font-weight:700;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
 }
 
-.logo span {color:var(--cyan)}
+.logo span {
+    color: var(--accent);
+}
 
 .nav-links {
-  display:flex;
-  gap:28px;
+    display: flex;
+    align-items: center;
+    gap: 27px;
 }
 
 .nav-links a {
-  color:var(--muted);
-  font-size:14px;
-  transition:.3s;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
 }
 
-.nav-links a:hover {color:var(--cyan)}
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.theme-btn, .menu-btn {
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: var(--surface);
+    width: 39px;
+    height: 39px;
+    border-radius: 10px;
+    cursor: pointer;
+}
 
 .menu-btn {
-  display:none;
-  background:transparent;
-  color:white;
-  border:1px solid var(--line);
-  padding:9px 12px;
-  border-radius:10px;
-  cursor:pointer;
+    display: none;
 }
-
-/* BUTTONS */
 
 .btn {
-  display:inline-block;
-  padding:12px 20px;
-  border-radius:12px;
-  font-weight:700;
-  font-size:14px;
-  transition:.3s;
-  border:1px solid var(--line);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 19px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+    cursor: pointer;
 }
 
-.btn:hover {
-  transform:translateY(-4px);
-  box-shadow:0 10px 30px rgba(99,229,210,.15);
+.btn-primary {
+    background: linear-gradient(120deg, #3b82f6, #6366f1);
+    color: white;
+    box-shadow: 0 8px 25px rgba(59,130,246,.2);
 }
 
-.primary {
-  background:linear-gradient(110deg,var(--blue),var(--cyan));
-  color:#06121b;
-  border:none;
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(59,130,246,.35);
 }
 
-.secondary {
-  background:rgba(255,255,255,.04);
+.btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
 }
 
 /* HERO */
 
 .hero {
-  min-height:100vh;
-  padding:145px 0 80px;
-  display:grid;
-  grid-template-columns:1.2fr .8fr;
-  align-items:center;
-  gap:50px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 110px;
+    position: relative;
+    overflow: hidden;
 }
 
-.kicker {
-  color:var(--cyan);
-  letter-spacing:3px;
-  text-transform:uppercase;
-  font-size:13px;
-  font-weight:700;
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    background: rgba(59,130,246,.12);
+    filter: blur(100px);
+    top: 15%;
+    left: -150px;
+    pointer-events: none;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.35fr .75fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 8px 13px;
+    border-radius: 30px;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.green-dot {
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #22c55e;
 }
 
 .hero h1 {
-  font-size:clamp(45px,7vw,85px);
-  line-height:1.08;
-  letter-spacing:-3px;
-  margin:20px 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(42px, 6vw, 69px);
+    line-height: 1.12;
+    letter-spacing: -2px;
 }
 
 .hero h1 span {
-  background:linear-gradient(100deg,var(--blue),var(--cyan),var(--violet));
-  -webkit-background-clip:text;
-  color:transparent;
+    background: linear-gradient(100deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text;
+    color: transparent;
 }
 
-.hero h2 {
-  font-size:23px;
-  margin-bottom:18px;
-  color:#d8e4f8;
+.hero h3 {
+    margin: 19px 0 15px;
+    font-size: 20px;
+    font-weight: 600;
 }
 
-.hero p {
-  color:var(--muted);
-  max-width:650px;
+.hero-description {
+    max-width: 620px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
 }
 
 .hero-buttons {
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-top:28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 30px;
 }
 
-.socials {
-  display:flex;
-  gap:22px;
-  margin-top:25px;
-  color:var(--muted);
-  font-size:14px;
+.social-links {
+    display: flex;
+    gap: 17px;
+    margin-top: 30px;
 }
 
-.socials a:hover {color:var(--cyan)}
+.social-links a {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    transition: .3s;
+}
 
-/* PROFILE CARD */
+.social-links a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-3px);
+}
 
 .profile-area {
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  position:relative;
-  min-height:400px;
+    display: flex;
+    justify-content: center;
+    position: relative;
 }
 
-.profile-card {
-  width:300px;
-  padding:15px;
-  border-radius:28px;
-  border:1px solid var(--line);
-  background:linear-gradient(145deg,#1e304e,#0d1321);
-  box-shadow:0 30px 80px rgba(0,0,0,.4);
-  transform:rotate(2deg);
-  transition:.4s;
+.profile-frame {
+    width: 310px;
+    height: 370px;
+    border-radius: 30px;
+    padding: 9px;
+    background: linear-gradient(145deg, #3b82f6, #818cf8, #1e293b);
+    transform: rotate(2deg);
+    box-shadow: 0 25px 70px rgba(59,130,246,.17);
 }
 
-.profile-card:hover {
-  transform:rotate(0deg) translateY(-8px);
-}
-
-.profile-photo {
-  height:290px;
-  border-radius:20px;
-  background:linear-gradient(145deg,#1a3150,#111a2b);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-}
-
-.profile-photo img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-
-.initials {
-  font-size:65px;
-  font-weight:700;
-  color:var(--cyan);
+.profile-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 23px;
+    background: var(--surface);
+    transform: rotate(-2deg);
 }
 
 .profile-caption {
-  padding:15px 5px 3px;
-  font-weight:700;
+    position: absolute;
+    bottom: 22px;
+    left: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 17px;
+    box-shadow: var(--shadow);
+    font-size: 12px;
 }
 
-.profile-caption small {
-  color:var(--muted);
-  font-weight:400;
+.profile-caption strong {
+    display: block;
+    font-size: 14px;
 }
-
-.float-tag {
-  position:absolute;
-  padding:12px 15px;
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:#111a2b;
-  font-size:13px;
-  font-weight:700;
-}
-
-.float-tag.one {top:12%;right:0}
-.float-tag.two {bottom:12%;left:0;color:var(--cyan)}
-
-/* GENERAL SECTIONS */
-
-section {padding:85px 0}
-
-.section-heading {
-  margin-bottom:32px;
-}
-
-.section-heading small {
-  color:var(--cyan);
-  text-transform:uppercase;
-  letter-spacing:3px;
-  font-weight:700;
-}
-
-.section-heading h2 {
-  font-size:clamp(30px,4vw,45px);
-  margin:10px 0;
-}
-
-.section-heading p {
-  color:var(--muted);
-}
-
-.card {
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:20px;
-  padding:25px;
-  transition:.3s;
-  backdrop-filter:blur(15px);
-}
-
-.card:hover {
-  transform:translateY(-5px);
-  border-color:rgba(99,229,210,.35);
-}
-
-.muted {color:var(--muted)}
 
 /* ABOUT */
 
 .about-grid {
-  display:grid;
-  grid-template-columns:1.2fr .8fr;
-  gap:18px;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 50px;
+    align-items: start;
 }
 
-.about-copy p {
-  color:var(--muted);
-  margin-bottom:15px;
+.about-text p {
+    color: var(--muted);
+    margin-bottom: 18px;
+    font-size: 15px;
 }
 
-.stats {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
 }
 
-.stat strong {
-  display:block;
-  font:700 30px 'Space Grotesk';
-  color:var(--cyan);
+.stat-card {
+    padding: 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
 }
 
-.stat span {
-  font-size:13px;
-  color:var(--muted);
+.stat-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 31px;
+    color: var(--accent);
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 12px;
 }
 
 /* SKILLS */
 
-.skill-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.skill-card {
+    padding: 25px;
+    border-radius: 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    transition: .3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.skill-card i {
+    font-size: 24px;
+    color: var(--accent);
+    margin-bottom: 17px;
 }
 
 .skill-card h3 {
-  margin-bottom:15px;
-  font-size:18px;
+    font-size: 17px;
+    margin-bottom: 12px;
 }
 
-.skill-icon {
-  font-size:27px;
-  margin-bottom:12px;
-  color:var(--cyan);
-}
-
-.tags {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-}
-
-.tag {
-  padding:6px 11px;
-  border:1px solid var(--line);
-  border-radius:30px;
-  background:rgba(255,255,255,.04);
-  font-size:12px;
-  color:#c6d6ee;
+.skill-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
 }
 
 /* EXPERIENCE */
 
-.experience-list {
-  display:grid;
-  gap:16px;
+.timeline {
+    position: relative;
+    margin-left: 10px;
 }
 
-.experience {
-  display:grid;
-  grid-template-columns:210px 1fr;
-  gap:25px;
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 10px;
+    width: 2px;
+    background: var(--border);
 }
 
-.date {
-  color:var(--cyan);
-  font-size:13px;
-  font-weight:700;
+.timeline-item {
+    position: relative;
+    padding-left: 38px;
+    padding-bottom: 35px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 16px;
+    height: 16px;
+    background: var(--accent);
+    border: 4px solid var(--bg);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--accent);
+}
+
+.timeline-card {
+    padding: 25px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 15px;
+}
+
+.timeline-card h3 {
+    font-size: 18px;
 }
 
 .company {
-  font-size:19px;
-  font-weight:700;
-  margin:5px 0;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
 }
 
-.experience h3 {margin-bottom:8px}
-
-.experience p,
-.experience li {
-  color:var(--muted);
-  font-size:14px;
+.date {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 7px 0 13px;
 }
 
-.experience ul {padding-left:20px;margin-top:10px}
+.timeline-card ul {
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: 13px;
+}
 
-.experience li {margin:6px 0}
+.timeline-card li {
+    margin: 6px 0;
+}
 
 /* PROJECTS */
 
-.project-grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:18px;
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
 }
 
-.project h3 {
-  font-size:22px;
-  margin:15px 0;
+.project-card {
+    padding: 28px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 17px;
+    transition: .3s;
 }
 
-.project p {
-  color:var(--muted);
-  font-size:14px;
+.project-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
 }
 
-.project .tags {margin-top:18px}
-
-.project-label {
-  color:var(--cyan);
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:2px;
-  text-transform:uppercase;
+.project-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(59,130,246,.12);
+    color: var(--accent);
+    font-size: 21px;
+    margin-bottom: 20px;
 }
 
-.project-link {
-  display:inline-block;
-  margin-top:20px;
-  color:var(--cyan);
-  font-weight:700;
-  font-size:14px;
+.project-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.project-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 17px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.tags span {
+    background: rgba(59,130,246,.1);
+    color: var(--accent);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
 }
 
 /* EDUCATION */
 
 .education-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:18px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
 }
 
-.education-item {
-  padding:15px 0;
-  border-bottom:1px solid var(--line);
+.education-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
 }
 
-.education-item:last-child {border:none}
+.education-card i {
+    font-size: 23px;
+    color: var(--accent);
+    margin-bottom: 15px;
+}
 
-.education-item h3 {font-size:17px}
+.education-card h3 {
+    font-size: 17px;
+}
 
-.education-item p {
-  color:var(--muted);
-  font-size:14px;
+.education-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.certifications {
+    margin-top: 35px;
+}
+
+.certifications h3 {
+    margin-bottom: 15px;
 }
 
 .cert-list {
-  padding-left:20px;
-  color:var(--muted);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
 }
 
-.cert-list li {
-  margin:12px 0;
+.cert-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.cert-item i {
+    color: var(--accent);
+    margin-right: 9px;
+}
+
+/* RESUME */
+
+.resume-section {
+    padding: 85px 0;
+}
+
+.resume-box {
+    padding: 55px;
+    border-radius: 23px;
+    background: linear-gradient(120deg, #172554, #111827);
+    border: 1px solid rgba(96,165,250,.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    overflow: hidden;
+    position: relative;
+}
+
+.resume-box::after {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    background: rgba(96,165,250,.14);
+    filter: blur(70px);
+    right: 10%;
+    top: -80px;
+}
+
+.resume-content {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+}
+
+.resume-content .label {
+    color: #93c5fd;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 800;
+}
+
+.resume-content h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    color: white;
+    font-size: clamp(28px, 4vw, 40px);
+    margin: 12px 0;
+}
+
+.resume-content p {
+    color: #cbd5e1;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.resume-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #3b82f6;
+    color: white;
+    padding: 14px 23px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.resume-download:hover {
+    background: #2563eb;
+    transform: translateY(-3px);
+}
+
+.resume-note {
+    display: block;
+    color: #94a3b8;
+    margin-top: 13px;
+    font-size: 11px;
+}
+
+.resume-icon {
+    font-size: 105px;
+    color: #93c5fd;
+    position: relative;
+    z-index: 1;
+    padding-right: 30px;
 }
 
 /* CONTACT */
 
-.contact {
-  text-align:center;
-  padding:55px 25px;
+.contact-box {
+    text-align: center;
+    padding: 55px 25px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--card);
 }
 
-.contact h2 {
-  font-size:clamp(30px,5vw,48px);
-  margin:15px 0;
+.contact-box h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(29px, 4vw, 42px);
+    margin-bottom: 12px;
 }
 
-.contact p {
-  color:var(--muted);
-  max-width:600px;
-  margin:0 auto 25px;
+.contact-box p {
+    color: var(--muted);
+    max-width: 570px;
+    margin: auto auto 25px;
 }
 
-.contact-buttons {
-  display:flex;
-  justify-content:center;
-  gap:12px;
-  flex-wrap:wrap;
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
 }
+
+/* FOOTER */
 
 footer {
-  padding:25px 0;
-  border-top:1px solid var(--line);
-  color:var(--muted);
-  text-align:center;
-  font-size:13px;
+    border-top: 1px solid var(--border);
+    padding: 25px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
 }
 
-/* ANIMATIONS */
+/* ANIMATION */
 
 .reveal {
-  opacity:0;
-  transform:translateY(25px);
-  transition:.7s;
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .7s ease, transform .7s ease;
 }
 
 .reveal.visible {
-  opacity:1;
-  transform:translateY(0);
+    opacity: 1;
+    transform: translateY(0);
 }
+
+/* BACK TO TOP */
 
 .back-top {
-  position:fixed;
-  bottom:22px;
-  right:22px;
-  background:var(--cyan);
-  color:#06121b;
-  border:0;
-  border-radius:12px;
-  padding:12px 16px;
-  cursor:pointer;
-  display:none;
-  z-index:90;
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 43px;
+    height: 43px;
+    background: var(--accent);
+    color: white;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+    z-index: 500;
 }
 
-/* MOBILE */
-
-@media(max-width:800px) {
-  .hero {
-    grid-template-columns:1fr;
-    padding-top:120px;
-  }
-
-  .profile-area {grid-row:1}
-
-  .about-grid,
-  .education-grid {grid-template-columns:1fr}
-
-  .skill-grid {grid-template-columns:repeat(2,1fr)}
-
-  .experience {grid-template-columns:1fr;gap:10px}
+.back-top.show {
+    opacity: 1;
+    visibility: visible;
 }
 
-@media(max-width:600px) {
-  .menu-btn {display:block}
+/* RESPONSIVE */
 
-  .nav-links {
-    display:none;
-    position:absolute;
-    top:75px;
-    left:4%;
-    right:4%;
-    padding:18px;
-    background:#111a2b;
-    border:1px solid var(--line);
-    border-radius:15px;
-    flex-direction:column;
-    gap:15px;
-  }
+@media(max-width: 900px) {
+    .nav-links {
+        gap: 15px;
+    }
 
-  .nav-links.open {display:flex}
+    .hero-grid {
+        grid-template-columns: 1fr .8fr;
+        gap: 30px;
+    }
 
-  .skill-grid,
-  .project-grid {grid-template-columns:1fr}
+    .profile-frame {
+        width: 260px;
+        height: 320px;
+    }
 
-  .hero h1 {letter-spacing:-2px}
-
-  section {padding:60px 0}
-
-  .profile-card {width:270px}
-  .profile-photo {height:260px}
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    scroll-behavior:auto!important;
-    transition:none!important;
-    animation:none!important;
-  }
-  .reveal {opacity:1;transform:none}
+@media(max-width: 700px) {
+    section {
+        padding: 70px 0;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        padding: 22px 6%;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-resume {
+        display: none;
+    }
+
+    .hero {
+        padding-top: 125px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-description {
+        margin: auto;
+    }
+
+    .hero-buttons, .social-links {
+        justify-content: center;
+    }
+
+    .profile-area {
+        margin-top: 35px;
+    }
+
+    .profile-frame {
+        width: 240px;
+        height: 285px;
+    }
+
+    .profile-caption {
+        left: 5%;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .skills-grid,
+    .projects-grid,
+    .education-grid,
+    .cert-list {
+        grid-template-columns: 1fr;
+    }
+
+    .resume-box {
+        padding: 32px 25px;
+    }
+
+    .resume-icon {
+        display: none;
+    }
+
+    .section-heading {
+        margin-bottom: 30px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<!-- NAVIGATION -->
+
 <header>
-  <nav class="container">
-    <a href="#home" class="logo">AKSHAY<span>.</span></a>
+    <div class="container navbar">
 
-    <div class="nav-links" id="navLinks">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
+        <a href="#home" class="logo">Akshay<span>.</span></a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#education">Education</a>
+            <a href="#resume">Resume</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+
+            <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">
+                <i class="fas fa-moon"></i>
+            </button>
+
+            <a href="AkshayGowda_AM_AI_Data_Engineer_Resume.pdf"
+               download class="btn btn-primary nav-resume">
+                <i class="fas fa-download"></i> Resume
+            </a>
+
+            <button class="menu-btn" id="menuBtn" aria-label="Open navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+
+        </div>
     </div>
-
-    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
-  </nav>
 </header>
 
-<main>
 
 <!-- HERO -->
 
-<section class="container hero" id="home">
+<section class="hero" id="home">
+<div class="container hero-grid">
 
-  <div>
-    <div class="kicker">AI & Data Engineer · Bengaluru, India</div>
+    <div class="hero-content reveal">
 
-    <h1>Akshay<br><span>Gowda A M</span></h1>
+        <div class="availability">
+            <span class="green-dot"></span>
+            Open to Data & AI Opportunities
+        </div>
 
-    <h2>Turning Data Into Intelligence.</h2>
+        <h1>
+            Hi, I'm<br>
+            <span>Akshay Gowda</span>
+        </h1>
 
-    <p>
-      MCA graduate with <strong>1.4 years of combined experience</strong>
-      across Data Engineering, Data Analytics and Machine Learning.
-      Building data transformation and analytics workflows using Python,
-      SQL, PySpark, Databricks, AWS and BigQuery, with a growing focus on
-      AI, LLMs, prompt engineering and RAG.
-    </p>
+        <h3>AI & Data Engineer</h3>
 
-    <div class="hero-buttons">
-      <a href="mailto:amgowda74@gmail.com" class="btn primary">✉ Let's Talk</a>
-      <a href="https://github.com/AkshayGowda45" target="_blank" class="btn secondary">GitHub Profile ↗</a>
+        <p class="hero-description">
+            MCA graduate with 1.4 years of combined experience in
+            Data Engineering and Data Analytics. Experienced in building
+            data transformation workflows, ETL processes, analytics
+            solutions and interactive dashboards using modern data
+            technologies.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#projects" class="btn btn-primary">
+                Explore My Work <i class="fas fa-arrow-right"></i>
+            </a>
+
+            <a href="AkshayGowda_AM_AI_Data_Engineer_Resume.pdf"
+               class="btn btn-outline" download>
+                <i class="fas fa-file-pdf"></i> Download Resume
+            </a>
+
+        </div>
+
+        <div class="social-links">
+
+            <a href="https://github.com/AkshayGowda45"
+               target="_blank" aria-label="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/akshay-gowda-a-m-388635343"
+               target="_blank" aria-label="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+
+            <a href="mailto:amgowda74@gmail.com" aria-label="Email">
+                <i class="fas fa-envelope"></i>
+            </a>
+
+        </div>
+
     </div>
 
-    <div class="socials">
-      <a href="https://www.linkedin.com/in/akshay-gowda-a-m-388635343" target="_blank">LinkedIn ↗</a>
-      <a href="https://github.com/AkshayGowda45" target="_blank">GitHub ↗</a>
-      <a href="mailto:amgowda74@gmail.com">Email ↗</a>
-    </div>
-  </div>
 
-  <div class="profile-area">
+    <div class="profile-area reveal">
 
-    <div class="profile-card">
-      <div class="profile-photo">
-        <span class="initials" id="initials">AG</span>
-        <img id="profileImage" src="profile.jpg" alt="Akshay Gowda A M" style="display:none">
-      </div>
+        <div class="profile-frame">
+            <img src="mypic.jpeg"
+                 alt="Akshay Gowda A M"
+                 onerror="this.style.opacity='0';">
+        </div>
 
-      <div class="profile-caption">
-        Akshay Gowda A M<br>
-        <small>AI & Data Engineer</small>
-      </div>
+        <div class="profile-caption">
+            <strong>Akshay Gowda A M</strong>
+            AI & Data Engineer
+        </div>
+
     </div>
 
-    <div class="float-tag one">⚡ Data + AI</div>
-    <div class="float-tag two">1.4 Years Experience</div>
-
-  </div>
+</div>
 </section>
+
 
 <!-- ABOUT -->
 
 <section id="about">
-<div class="container reveal">
+<div class="container">
 
-  <div class="section-heading">
-    <small>ABOUT ME</small>
-    <h2>Engineering With Purpose.</h2>
-    <p>Building reliable data systems and practical AI-powered solutions.</p>
-  </div>
-
-  <div class="about-grid">
-
-    <div class="card about-copy">
-      <p>
-        I am an AI & Data Engineer with experience across data engineering,
-        analytics and machine learning. My work includes SQL-based data
-        transformations, data quality checks, analytics-ready datasets,
-        dashboard development and cloud-based data processing.
-      </p>
-
-      <p>
-        I have worked with application analytics data in BigQuery and built
-        project pipelines using Python, PySpark, Databricks and AWS S3.
-        I also have project experience in machine learning and anomaly
-        detection, alongside foundational knowledge of LLMs, prompt
-        engineering and Retrieval-Augmented Generation (RAG).
-      </p>
+    <div class="section-heading reveal">
+        <span class="label">Introduction</span>
+        <h2>About Me</h2>
+        <p>Turning data into meaningful insights and solutions.</p>
     </div>
 
-    <div class="stats">
+    <div class="about-grid">
 
-      <div class="card stat">
-        <strong>1.4</strong>
-        <span>Years Combined Experience</span>
-      </div>
+        <div class="about-text reveal">
 
-      <div class="card stat">
-        <strong>3</strong>
-        <span>Professional Experiences</span>
-      </div>
+            <p>
+                I am an MCA graduate passionate about Data Engineering,
+                Analytics and Artificial Intelligence. My experience
+                includes working with structured data, SQL-based
+                transformations, ETL workflows, data validation and
+                business intelligence reporting.
+            </p>
 
-      <div class="card stat">
-        <strong>2+</strong>
-        <span>Featured Projects</span>
-      </div>
+            <p>
+                Currently working as a Data Engineer at Xorstack,
+                contributing to data transformation and analytics
+                workflows using Google BigQuery, GA4 and Looker Studio.
+            </p>
 
-      <div class="card stat">
-        <strong>MCA</strong>
-        <span>Postgraduate Degree</span>
-      </div>
+            <p>
+                I continuously explore modern data platforms, cloud
+                technologies and AI-driven solutions to strengthen
+                my engineering and analytical capabilities.
+            </p>
+
+            <a href="#contact" class="btn btn-outline">
+                Let's Connect <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+        <div class="stats-grid reveal">
+
+            <div class="stat-card">
+                <h3>1.4+</h3>
+                <p>Years Combined Experience</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>3</h3>
+                <p>Professional Experiences</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>2+</h3>
+                <p>Technical Projects</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>MCA</h3>
+                <p>Postgraduate Degree</p>
+            </div>
+
+        </div>
 
     </div>
-  </div>
 </div>
 </section>
+
 
 <!-- SKILLS -->
 
 <section id="skills">
-<div class="container reveal">
+<div class="container">
 
-  <div class="section-heading">
-    <small>TECHNICAL EXPERTISE</small>
-    <h2>Skills & Technologies.</h2>
-    <p>My technical toolkit across data, cloud, analytics and AI.</p>
-  </div>
-
-  <div class="skill-grid">
-
-    <div class="card skill-card">
-      <div class="skill-icon">⌘</div>
-      <h3>Programming & Data</h3>
-      <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">SQL</span>
-        <span class="tag">PySpark</span>
-        <span class="tag">Pandas</span>
-        <span class="tag">NumPy</span>
-        <span class="tag">MySQL</span>
-      </div>
+    <div class="section-heading reveal">
+        <span class="label">Technical Expertise</span>
+        <h2>Skills & Technologies</h2>
+        <p>Technologies and tools I work with.</p>
     </div>
 
-    <div class="card skill-card">
-      <div class="skill-icon">⇄</div>
-      <h3>Data Engineering</h3>
-      <div class="tags">
-        <span class="tag">ETL / ELT</span>
-        <span class="tag">Data Pipelines</span>
-        <span class="tag">Data Ingestion</span>
-        <span class="tag">Data Cleaning</span>
-        <span class="tag">Data Validation</span>
-        <span class="tag">Data Modeling</span>
-      </div>
-    </div>
+    <div class="skills-grid">
 
-    <div class="card skill-card">
-      <div class="skill-icon">☁</div>
-      <h3>Cloud & Platforms</h3>
-      <div class="tags">
-        <span class="tag">AWS S3</span>
-        <span class="tag">Boto3</span>
-        <span class="tag">AWS CLI</span>
-        <span class="tag">IAM</span>
-        <span class="tag">Databricks</span>
-        <span class="tag">BigQuery</span>
-      </div>
-    </div>
+        <div class="skill-card reveal">
+            <i class="fab fa-python"></i>
+            <h3>Programming & Data</h3>
+            <p>Python, SQL, Pandas, NumPy, PySpark, MySQL, DuckDB</p>
+        </div>
 
-    <div class="card skill-card">
-      <div class="skill-icon">▥</div>
-      <h3>Analytics & BI</h3>
-      <div class="tags">
-        <span class="tag">Power BI</span>
-        <span class="tag">DAX</span>
-        <span class="tag">Looker Studio</span>
-        <span class="tag">GA4</span>
-        <span class="tag">EDA</span>
-        <span class="tag">Streamlit</span>
-      </div>
-    </div>
+        <div class="skill-card reveal">
+            <i class="fas fa-database"></i>
+            <h3>Data Engineering</h3>
+            <p>ETL/ELT, Data Pipelines, Data Transformation, Data Validation, Data Modeling</p>
+        </div>
 
-    <div class="card skill-card">
-      <div class="skill-icon">✧</div>
-      <h3>AI & Machine Learning</h3>
-      <div class="tags">
-        <span class="tag">Scikit-learn</span>
-        <span class="tag">TensorFlow</span>
-        <span class="tag">Keras</span>
-        <span class="tag">Anomaly Detection</span>
-        <span class="tag">Feature Engineering</span>
-      </div>
-    </div>
+        <div class="skill-card reveal">
+            <i class="fas fa-cloud"></i>
+            <h3>Cloud & Platforms</h3>
+            <p>AWS S3, Boto3, AWS CLI, Databricks, Google BigQuery</p>
+        </div>
 
-    <div class="card skill-card">
-      <div class="skill-icon">◈</div>
-      <h3>Generative AI & Tools</h3>
-      <div class="tags">
-        <span class="tag">LLM Fundamentals</span>
-        <span class="tag">Prompt Engineering</span>
-        <span class="tag">RAG Concepts</span>
-        <span class="tag">FastAPI</span>
-        <span class="tag">Git</span>
-        <span class="tag">GitHub</span>
-      </div>
-    </div>
+        <div class="skill-card reveal">
+            <i class="fas fa-chart-line"></i>
+            <h3>Data Analytics & BI</h3>
+            <p>Power BI, DAX, Looker Studio, GA4, Excel, Tableau</p>
+        </div>
 
-  </div>
+        <div class="skill-card reveal">
+            <i class="fas fa-brain"></i>
+            <h3>AI & Machine Learning</h3>
+            <p>Scikit-learn, TensorFlow, Random Forest, Isolation Forest, Anomaly Detection</p>
+        </div>
+
+        <div class="skill-card reveal">
+            <i class="fas fa-robot"></i>
+            <h3>Generative AI</h3>
+            <p>LLMs, Prompt Engineering, RAG Concepts, AI-assisted Workflows</p>
+        </div>
+
+        <div class="skill-card reveal">
+            <i class="fas fa-code"></i>
+            <h3>Development Tools</h3>
+            <p>Git, GitHub, VS Code, Jupyter Notebook, Google Colab, FastAPI</p>
+        </div>
+
+        <div class="skill-card reveal">
+            <i class="fas fa-shield-alt"></i>
+            <h3>Data Security</h3>
+            <p>Data Quality, Data Governance, Access Control, Information Security Fundamentals</p>
+        </div>
+
+        <div class="skill-card reveal">
+            <i class="fas fa-window-maximize"></i>
+            <h3>Application Development</h3>
+            <p>Streamlit, FastAPI, REST APIs, Dashboard Development</p>
+        </div>
+
+    </div>
 </div>
 </section>
+
 
 <!-- EXPERIENCE -->
 
 <section id="experience">
-<div class="container reveal">
+<div class="container">
 
-  <div class="section-heading">
-    <small>CAREER JOURNEY</small>
-    <h2>Professional Experience.</h2>
-    <p>My journey across data engineering, analytics and machine learning.</p>
-  </div>
-
-  <div class="experience-list">
-
-    <div class="card experience">
-      <div>
-        <div class="date">SEP 2026 — PRESENT</div>
-        <div class="company">Xorstack</div>
-        <div class="muted">Bengaluru, India</div>
-      </div>
-
-      <div>
-        <h3>Data Engineer</h3>
-        <p>SQL · Google BigQuery · GA4 · Looker Studio</p>
-        <ul>
-          <li>Build SQL-based data transformation workflows using GA4 application event data in Google BigQuery.</li>
-          <li>Implement data-quality rules and internal/external traffic classification to improve reporting reliability.</li>
-          <li>Develop analytics reporting datasets for the Sumlink application and publish Looker Studio dashboards.</li>
-        </ul>
-      </div>
+    <div class="section-heading reveal">
+        <span class="label">Career Journey</span>
+        <h2>Professional Experience</h2>
+        <p>My professional journey across Data Engineering and Analytics.</p>
     </div>
 
-    <div class="card experience">
-      <div>
-        <div class="date">MAR 2026 — AUG 2026</div>
-        <div class="company">Dyashin Technosoft</div>
-        <div class="muted">Bengaluru, India</div>
-      </div>
+    <div class="timeline">
 
-      <div>
-        <h3>Data Analyst Intern</h3>
-        <p>SQL · Python · Pandas · Power BI · DAX</p>
-        <ul>
-          <li>Analysed sales data using SQL joins, CTEs and window functions to identify business trends.</li>
-          <li>Prepared datasets and performed exploratory analysis using Python and Pandas.</li>
-          <li>Created Power BI KPI dashboards and automated reporting workflows, reducing manual reporting effort by 35%.</li>
-        </ul>
-      </div>
+        <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+
+            <div class="timeline-card">
+
+                <h3>Data Engineer</h3>
+                <div class="company">Xorstack | Bengaluru</div>
+                <div class="date">September 2026 – Present</div>
+
+                <ul>
+                    <li>Developing SQL-based data transformation workflows using Google BigQuery and GA4 application data.</li>
+                    <li>Implementing data quality rules and internal/external traffic classification.</li>
+                    <li>Building analytics reporting datasets for the Sumlink application.</li>
+                    <li>Developing and publishing Looker Studio dashboards for KPI reporting and performance monitoring.</li>
+                </ul>
+
+            </div>
+        </div>
+
+
+        <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+
+            <div class="timeline-card">
+
+                <h3>Data Analyst Intern</h3>
+                <div class="company">Dyashin Technosoft Pvt Ltd | Bengaluru</div>
+                <div class="date">March 2026 – August 2026</div>
+
+                <ul>
+                    <li>Performed data cleaning, transformation and exploratory data analysis using Python, Pandas and SQL.</li>
+                    <li>Developed Power BI dashboards to monitor KPIs and business performance.</li>
+                    <li>Optimized SQL queries and automated recurring reporting workflows.</li>
+                    <li>Reduced reporting effort by approximately 35% through automation.</li>
+                </ul>
+
+            </div>
+        </div>
+
+
+        <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+
+            <div class="timeline-card">
+
+                <h3>Machine Learning Intern</h3>
+                <div class="company">Take It Smart (OPC) Pvt Ltd | Bengaluru</div>
+                <div class="date">September 2025 – February 2026</div>
+
+                <ul>
+                    <li>Worked on data preprocessing, cleaning and transformation using Python and Pandas.</li>
+                    <li>Supported machine learning workflows and exploratory data analysis.</li>
+                    <li>Created visualizations and automated reporting processes.</li>
+                    <li>Helped reduce ad-hoc reporting requests by approximately 30%.</li>
+                </ul>
+
+            </div>
+        </div>
+
     </div>
-
-    <div class="card experience">
-      <div>
-        <div class="date">SEP 2025 — FEB 2026</div>
-        <div class="company">Take It Smart</div>
-        <div class="muted">Bengaluru, India</div>
-      </div>
-
-      <div>
-        <h3>Machine Learning Intern</h3>
-        <p>Python · Pandas · Jupyter · Data Analysis</p>
-        <ul>
-          <li>Cleaned and transformed datasets using Python and Pandas for machine learning and analytics workflows.</li>
-          <li>Automated recurring reporting tasks and created visualisations for stakeholder insights.</li>
-          <li>Contributed to workflow improvements that reduced ad-hoc reporting requests by 30%.</li>
-        </ul>
-      </div>
-    </div>
-
-  </div>
 </div>
 </section>
+
 
 <!-- PROJECTS -->
 
 <section id="projects">
-<div class="container reveal">
+<div class="container">
 
-  <div class="section-heading">
-    <small>MY WORK</small>
-    <h2>Featured Projects.</h2>
-    <p>Hands-on work across data engineering, cloud processing and machine learning.</p>
-  </div>
-
-  <div class="project-grid">
-
-    <div class="card project">
-      <div class="project-label">AI · MACHINE LEARNING · IIoT</div>
-
-      <h3>AnomAI — Industrial IoT Anomaly Detection</h3>
-
-      <p>
-        Built an industrial sensor anomaly-detection workflow with preprocessing,
-        missing-value handling, feature scaling and statistical feature engineering.
-        Used Isolation Forest and an Autoencoder with reconstruction-error analysis;
-        project results reported 96% accuracy.
-      </p>
-
-      <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">Pandas</span>
-        <span class="tag">Scikit-learn</span>
-        <span class="tag">TensorFlow</span>
-        <span class="tag">Streamlit</span>
-      </div>
-
-      <a class="project-link" href="https://github.com/AkshayGowda45" target="_blank">
-        Explore on GitHub ↗
-      </a>
+    <div class="section-heading reveal">
+        <span class="label">Portfolio</span>
+        <h2>Featured Projects</h2>
+        <p>Practical projects demonstrating my technical capabilities.</p>
     </div>
 
-    <div class="card project">
-      <div class="project-label">DATA ENGINEERING · CLOUD</div>
+    <div class="projects-grid">
 
-      <h3>FoodFlow AI — Cloud Data Pipeline</h3>
+        <div class="project-card reveal">
 
-      <p>
-        Created a modular ETL workflow for a 32-file food-delivery dataset,
-        including schema checks, missing-value handling, deduplication and
-        transformations. Processed data with Databricks / PySpark, validated
-        outputs and uploaded processed CSV files to Amazon S3.
-      </p>
+            <div class="project-icon">
+                <i class="fas fa-industry"></i>
+            </div>
 
-      <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">PySpark</span>
-        <span class="tag">Databricks</span>
-        <span class="tag">AWS S3</span>
-        <span class="tag">Boto3</span>
-      </div>
+            <h3>AnomAI – Industrial IoT Anomaly Detection</h3>
 
-      <a class="project-link" href="https://github.com/AkshayGowda45" target="_blank">
-        Explore on GitHub ↗
-      </a>
+            <p>
+                Developed an AI-driven industrial IoT anomaly detection
+                system using machine learning and deep learning techniques
+                to identify unusual sensor patterns and support
+                real-time monitoring.
+            </p>
+
+            <div class="tags">
+                <span>Python</span>
+                <span>TensorFlow</span>
+                <span>Scikit-learn</span>
+                <span>Streamlit</span>
+                <span>Isolation Forest</span>
+            </div>
+
+            <a href="https://github.com/AkshayGowda45"
+               target="_blank" class="btn btn-outline">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+
+        </div>
+
+
+        <div class="project-card reveal">
+
+            <div class="project-icon">
+                <i class="fas fa-database"></i>
+            </div>
+
+            <h3>FoodFlow AI – Data Engineering Pipeline</h3>
+
+            <p>
+                Developed a data processing workflow involving dataset
+                ingestion, cleaning, validation, deduplication and
+                transformation. Prepared processed datasets for
+                downstream analytics and dashboard development.
+            </p>
+
+            <div class="tags">
+                <span>Python</span>
+                <span>PySpark</span>
+                <span>Databricks</span>
+                <span>AWS S3</span>
+                <span>Boto3</span>
+                <span>Streamlit</span>
+            </div>
+
+            <a href="https://github.com/AkshayGowda45"
+               target="_blank" class="btn btn-outline">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+
+        </div>
+
     </div>
-
-  </div>
 </div>
 </section>
+
 
 <!-- EDUCATION -->
 
 <section id="education">
-<div class="container reveal">
+<div class="container">
 
-  <div class="section-heading">
-    <small>ACADEMIC BACKGROUND</small>
-    <h2>Education & Certifications.</h2>
-  </div>
+    <div class="section-heading reveal">
+        <span class="label">Academic Background</span>
+        <h2>Education & Certifications</h2>
+    </div>
 
-  <div class="education-grid">
+    <div class="education-grid">
 
-    <div class="card">
+        <div class="education-card reveal">
+            <i class="fas fa-graduation-cap"></i>
+            <h3>Master of Computer Applications (MCA)</h3>
+            <p>SJB Institute of Technology, Bengaluru</p>
+            <p>2024 – 2026 | CGPA: 8.55</p>
+        </div>
 
-      <div class="education-item">
-        <h3>Master of Computer Applications (MCA)</h3>
-        <p>SJB Institute of Technology · 2024–2026</p>
-        <p>CGPA: 8.55 / 10</p>
-      </div>
-
-      <div class="education-item">
-        <h3>Bachelor of Computer Applications (BCA)</h3>
-        <p>PES College, Mandya · 2021–2024</p>
-        <p>CGPA: 8.11 / 10</p>
-      </div>
+        <div class="education-card reveal">
+            <i class="fas fa-university"></i>
+            <h3>Bachelor of Computer Applications (BCA)</h3>
+            <p>PES College, Mandya</p>
+            <p>2021 – 2024 | CGPA: 8.11</p>
+        </div>
 
     </div>
 
-    <div class="card">
-      <h3 style="margin-bottom:15px">Certifications</h3>
 
-      <ul class="cert-list">
-        <li>Information Security and Secure System Engineering — IIT Madras / NPTEL (Jan 2026)</li>
-        <li>Data Science & Analytics — HP LIFE (Feb 2026)</li>
-        <li>Data Analytics Job Simulation — Deloitte Australia / Forage (Jan 2026)</li>
-        <li>Data Analytics Basics for Everyone — IBM (Jul 2024)</li>
-      </ul>
+    <div class="certifications reveal">
+
+        <h3>Certifications</h3>
+
+        <div class="cert-list">
+
+            <div class="cert-item">
+                <i class="fas fa-certificate"></i>
+                Information Security and Secure System Engineering – IIT Madras
+            </div>
+
+            <div class="cert-item">
+                <i class="fas fa-certificate"></i>
+                Data Science & Analytics – HP LIFE
+            </div>
+
+            <div class="cert-item">
+                <i class="fas fa-certificate"></i>
+                Deloitte Australia – Data Analytics Job Simulation
+            </div>
+
+            <div class="cert-item">
+                <i class="fas fa-certificate"></i>
+                IBM – Data Analytics Basics for Everyone
+            </div>
+
+        </div>
+
     </div>
 
-  </div>
 </div>
 </section>
+
+
+<!-- RESUME DOWNLOAD -->
+
+<section id="resume" class="resume-section">
+<div class="container">
+
+    <div class="resume-box reveal">
+
+        <div class="resume-content">
+
+            <span class="label">MY RESUME</span>
+
+            <h2>Let's build something impactful.</h2>
+
+            <p>
+                Interested in my professional background?
+                Download my latest resume to explore my experience,
+                technical skills, projects and qualifications.
+            </p>
+
+            <a href="AkshayGowda_AM_AI_Data_Engineer_Resume.pdf"
+               download="AkshayGowda_AM_AI_Data_Engineer_Resume.pdf"
+               class="resume-download">
+
+                <i class="fas fa-download"></i>
+                Download My Resume
+
+            </a>
+
+            <span class="resume-note">
+                <i class="fas fa-file-pdf"></i>
+                PDF Document | AI & Data Engineer
+            </span>
+
+        </div>
+
+        <div class="resume-icon">
+            <i class="fas fa-file-pdf"></i>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
 
 <!-- CONTACT -->
 
 <section id="contact">
-<div class="container reveal">
+<div class="container">
 
-  <div class="card contact">
+    <div class="contact-box reveal">
 
-    <div class="kicker">LET'S CONNECT</div>
+        <div class="section-heading">
+            <span class="label">Get In Touch</span>
+            <h2>Let's Connect</h2>
+        </div>
 
-    <h2>Let's Build Something<br><span style="color:var(--cyan)">Meaningful.</span></h2>
+        <p>
+            I am open to opportunities in Data Engineering,
+            Data Analytics and AI. Feel free to connect with me
+            for professional opportunities and collaborations.
+        </p>
 
-    <p>
-      I'm open to opportunities in AI & Data Engineering,
-      Data Engineering and Data Analytics.
-      Feel free to connect with me.
-    </p>
+        <div class="contact-links">
 
-    <div class="contact-buttons">
+            <a href="mailto:amgowda74@gmail.com"
+               class="btn btn-primary">
+                <i class="fas fa-envelope"></i> Email Me
+            </a>
 
-      <a href="mailto:amgowda74@gmail.com" class="btn primary">
-        ✉ amgowda74@gmail.com
-      </a>
+            <a href="https://www.linkedin.com/in/akshay-gowda-a-m-388635343"
+               target="_blank" class="btn btn-outline">
+                <i class="fab fa-linkedin"></i> LinkedIn
+            </a>
 
-      <a href="tel:+918088538345" class="btn secondary">
-        ☎ +91 8088538345
-      </a>
+            <a href="https://github.com/AkshayGowda45"
+               target="_blank" class="btn btn-outline">
+                <i class="fab fa-github"></i> GitHub
+            </a>
 
-      <a href="https://www.linkedin.com/in/akshay-gowda-a-m-388635343"
-         target="_blank" class="btn secondary">
-        LinkedIn ↗
-      </a>
+        </div>
 
     </div>
 
-  </div>
 </div>
 </section>
 
-</main>
+
+<!-- FOOTER -->
 
 <footer>
-  <div class="container">
-    © <span id="year"></span> Akshay Gowda A M. All rights reserved.
-  </div>
+    <div class="container">
+        <p>
+            © <span id="year"></span> Akshay Gowda A M.
+            Designed & Developed with <i class="fas fa-heart" style="color:#60a5fa"></i>
+        </p>
+    </div>
 </footer>
 
-<button class="back-top" id="backTop">↑</button>
+
+<!-- BACK TO TOP -->
+
+<a href="#home" class="back-top" id="backTop" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+</a>
+
+
+<!-- JAVASCRIPT -->
 
 <script>
 
-// MOBILE NAVIGATION
+// MOBILE MENU
 
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 
 menuBtn.addEventListener("click", () => {
-  navLinks.classList.toggle("open");
-  menuBtn.textContent =
-    navLinks.classList.contains("open") ? "✕" : "☰";
+    navLinks.classList.toggle("active");
+
+    const icon = menuBtn.querySelector("i");
+
+    icon.classList.toggle("fa-bars");
+    icon.classList.toggle("fa-xmark");
 });
 
-navLinks.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    menuBtn.textContent = "☰";
-  });
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+
+        menuBtn.querySelector("i").classList.add("fa-bars");
+        menuBtn.querySelector("i").classList.remove("fa-xmark");
+    });
 });
 
-// PROFILE PHOTO
 
-const profileImage = document.getElementById("profileImage");
+// DARK / LIGHT MODE
 
-profileImage.addEventListener("load", () => {
-  profileImage.style.display = "block";
-  document.getElementById("initials").style.display = "none";
+const themeBtn = document.getElementById("themeBtn");
+const savedTheme = localStorage.getItem("portfolio-theme");
+
+if (savedTheme === "light") {
+    document.body.classList.add("light");
+    themeBtn.innerHTML = '<i class="fas fa-sun"></i>';
+}
+
+themeBtn.addEventListener("click", () => {
+
+    document.body.classList.toggle("light");
+
+    const isLight = document.body.classList.contains("light");
+
+    localStorage.setItem(
+        "portfolio-theme",
+        isLight ? "light" : "dark"
+    );
+
+    themeBtn.innerHTML = isLight
+        ? '<i class="fas fa-sun"></i>'
+        : '<i class="fas fa-moon"></i>';
+
 });
 
-profileImage.addEventListener("error", () => {
-  profileImage.style.display = "none";
-});
 
 // SCROLL ANIMATIONS
 
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    }
-  });
-}, {threshold:0.12});
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+
+    });
+
+}, { threshold: 0.12 });
 
 document.querySelectorAll(".reveal").forEach(element => {
-  observer.observe(element);
+    observer.observe(element);
 });
+
 
 // BACK TO TOP
 
 const backTop = document.getElementById("backTop");
 
 window.addEventListener("scroll", () => {
-  backTop.style.display = window.scrollY > 500 ? "block" : "none";
+
+    if (window.scrollY > 400) {
+        backTop.classList.add("show");
+    } else {
+        backTop.classList.remove("show");
+    }
+
 });
 
-backTop.addEventListener("click", () => {
-  window.scrollTo({top:0,behavior:"smooth"});
-});
 
 // CURRENT YEAR
 
 document.getElementById("year").textContent =
-  new Date().getFullYear();
+    new Date().getFullYear();
 
 </script>
 
