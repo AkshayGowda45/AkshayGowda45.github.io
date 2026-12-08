@@ -4,101 +4,102 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="description" content="Akshay Gowda A M — AI and Data Engineer Portfolio">
+
     <title>Akshay Gowda A M | AI & Data Engineer</title>
 
-    <meta name="description" content="Akshay Gowda A M - AI & Data Engineer skilled in Python, SQL, PySpark, Databricks, AWS, BigQuery, Machine Learning and Generative AI.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
 
 <!-- NAVIGATION -->
 <header class="site-header">
-    <nav class="navbar container">
+    <nav class="nav container">
 
-        <a href="#home" class="logo">
-            AG<span>.</span>
-        </a>
+        <a class="brand" href="#home">AG<span>.</span></a>
 
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
-            <i class="fas fa-bars"></i>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
+            <i class="fa-solid fa-bars"></i>
         </button>
 
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+        <div class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+        </div>
 
     </nav>
 </header>
 
 
+<main>
+
 <!-- HERO SECTION -->
-<section id="home" class="hero section">
+<section class="hero section" id="home">
 
-    <div class="container hero-container">
+    <div class="container hero-grid">
 
-        <div class="hero-content">
+        <div class="hero-copy">
 
-            <span class="hero-tag">
-                <i class="fas fa-circle"></i>
+            <div class="eyebrow">
+                <span class="status-dot"></span>
                 AI & DATA ENGINEER
-            </span>
+            </div>
 
             <h1>
                 Hi, I'm <span>Akshay Gowda A M</span>
             </h1>
 
-            <h2>
-                AI & Data Engineer
-            </h2>
+            <h2>AI & Data Engineer</h2>
 
-            <p>
+            <p class="hero-description">
                 Building data-driven solutions through Data Engineering,
                 Analytics, Machine Learning and Generative AI.
-                Passionate about transforming raw data into meaningful insights
-                and intelligent applications.
+                Passionate about transforming raw data into meaningful
+                insights and intelligent applications.
             </p>
 
-            <div class="hero-buttons">
+            <div class="hero-actions">
 
-                <a href="#projects" class="btn btn-primary">
-                    Explore Projects <i class="fas fa-arrow-right"></i>
+                <a class="btn btn-primary" href="#projects">
+                    Explore Projects
+                    <i class="fa-solid fa-arrow-right"></i>
                 </a>
 
-                <a href="AkshayGowda_AM_AI_Data_Engineer_Resume.pdf"
-                   class="btn btn-outline" target="_blank">
-                    Download Resume <i class="fas fa-download"></i>
+                <a class="btn btn-secondary"
+                   href="AkshayGowda_AM_AI_Data_Engineer_Resume.pdf"
+                   target="_blank">
+
+                    Download Resume
+                    <i class="fa-solid fa-download"></i>
                 </a>
 
             </div>
 
             <div class="social-links">
 
-                <a href="https://github.com/AkshayGowda45" target="_blank" aria-label="GitHub">
-                    <i class="fab fa-github"></i>
+                <a href="https://github.com/AkshayGowda45" target="_blank">
+                    <i class="fa-brands fa-github"></i>
                 </a>
 
-                <a href="https://www.linkedin.com/in/akshay-gowda-a-m-388635343"
-                   target="_blank" aria-label="LinkedIn">
-                    <i class="fab fa-linkedin"></i>
+                <a href="https://www.linkedin.com/in/akshay-gowda-a-m-388635343" target="_blank">
+                    <i class="fa-brands fa-linkedin"></i>
                 </a>
 
-                <a href="mailto:amgowda74@gmail.com" aria-label="Email">
-                    <i class="fas fa-envelope"></i>
+                <a href="mailto:amgowda74@gmail.com">
+                    <i class="fa-regular fa-envelope"></i>
                 </a>
 
             </div>
@@ -106,31 +107,41 @@
         </div>
 
 
-        <!-- SQUARE PROFILE PHOTO -->
-        <div class="profile-wrap">
+        <!-- PROFILE IMAGE -->
+        <div class="hero-visual">
 
-            <div class="profile-orbit">
+            <div class="profile-wrap">
 
-                <div class="profile-inner">
+                <div class="profile-glow"></div>
 
-                    <img src="mypic.jpeg"
-                         alt="Akshay Gowda A M"
-                         onerror="this.style.display='none';">
+                <div class="profile-frame">
+
+                    <img
+                        src="mypic.jpeg"
+                        alt="Akshay Gowda A M"
+                        onerror="this.style.display='none'; document.getElementById('profileFallback').style.display='flex';"
+                    >
+
+                    <div class="profile-fallback" id="profileFallback">
+                        AG
+                    </div>
 
                 </div>
 
-            </div>
+                <div class="float-card float-one">
+                    <i class="fa-brands fa-python"></i>
+                    Python & SQL
+                </div>
 
-            <div class="float-card float-one">
-                <i class="fab fa-python"></i> Python & SQL
-            </div>
+                <div class="float-card float-two">
+                    <i class="fa-solid fa-cloud"></i>
+                    AWS & BigQuery
+                </div>
 
-            <div class="float-card float-two">
-                <i class="fas fa-cloud"></i> AWS & BigQuery
-            </div>
+                <div class="photo-caption">
+                    AI <span>•</span> DATA <span>•</span> ENGINEERING
+                </div>
 
-            <div class="profile-label">
-                AI • DATA • ENGINEERING
             </div>
 
         </div>
@@ -140,42 +151,39 @@
 </section>
 
 
-<!-- ABOUT SECTION -->
-<section id="about" class="section">
+<!-- ABOUT -->
+<section class="section" id="about">
 
     <div class="container">
 
         <div class="section-heading">
-            <span class="section-subtitle">GET TO KNOW ME</span>
+            <p class="section-kicker">GET TO KNOW ME</p>
             <h2>About <span>Me</span></h2>
         </div>
 
-        <div class="about-content">
+        <div class="about-card">
 
             <p>
                 I am an MCA graduate with 1.4 years of combined experience
-                in Data Engineering and Data Analytics, with a growing focus
-                on AI Engineering and intelligent data solutions.
+                across Data Engineering and Data Analytics. I work with SQL,
+                Python, BigQuery, Databricks and cloud data tools to prepare,
+                transform, validate and analyse data.
             </p>
 
             <p>
-                Experienced in developing SQL-based data transformation
-                workflows, ETL processes, data validation, analytical datasets
-                and business intelligence dashboards using Python, SQL,
-                PySpark, Databricks, BigQuery, Power BI and Looker Studio.
+                My experience includes building SQL-based transformation
+                workflows, developing reporting datasets, creating KPI
+                dashboards and supporting data-quality processes. I am also
+                expanding my skills in Machine Learning, LLMs, prompt
+                engineering and Retrieval-Augmented Generation (RAG).
             </p>
 
-            <p>
-                I also have knowledge of Machine Learning, Deep Learning
-                and Generative AI concepts, including Large Language Models
-                (LLMs), Retrieval-Augmented Generation (RAG) and
-                Prompt Engineering.
-            </p>
-
-            <p>
-                My goal is to build scalable data solutions and AI-powered
-                applications that solve real-world problems.
-            </p>
+            <div class="about-tags">
+                <span>MCA Graduate</span>
+                <span>Data Engineering</span>
+                <span>Analytics</span>
+                <span>Generative AI</span>
+            </div>
 
         </div>
 
@@ -184,181 +192,72 @@
 </section>
 
 
-<!-- SKILLS SECTION -->
-<section id="skills" class="section skills-section">
+<!-- SKILLS -->
+<section class="section section-alt" id="skills">
 
     <div class="container">
 
         <div class="section-heading">
-            <span class="section-subtitle">MY TECHNICAL EXPERTISE</span>
+            <p class="section-kicker">MY TOOLKIT</p>
             <h2>Technical <span>Skills</span></h2>
-            <p>
-                Technologies, platforms and tools I work with
-                across data and AI.
-            </p>
         </div>
-
 
         <div class="skills-grid">
 
-
-            <!-- DATA ENGINEERING -->
-            <div class="skill-card">
-
-                <div class="skill-icon">
-                    <i class="fas fa-database"></i>
-                </div>
-
+            <article class="skill-card">
+                <div class="skill-icon"><i class="fa-solid fa-database"></i></div>
                 <h3>Data Engineering</h3>
+                <p>
+                    SQL, Python, PySpark, ETL/ELT, Data Cleaning,
+                    Data Transformation, Data Validation, Data Modeling
+                </p>
+            </article>
 
-                <p>Data processing, transformation and pipeline development.</p>
-
-                <div class="skill-tags">
-                    <span>Python</span>
-                    <span>SQL</span>
-                    <span>PySpark</span>
-                    <span>Apache Spark</span>
-                    <span>Databricks</span>
-                    <span>ETL / ELT</span>
-                    <span>Data Warehousing</span>
-                    <span>Data Modelling</span>
-                    <span>Data Transformation</span>
-                    <span>Data Quality</span>
-                </div>
-
-            </div>
-
-
-            <!-- DATA ANALYTICS -->
-            <div class="skill-card">
-
-                <div class="skill-icon">
-                    <i class="fas fa-chart-line"></i>
-                </div>
-
+            <article class="skill-card">
+                <div class="skill-icon"><i class="fa-solid fa-chart-line"></i></div>
                 <h3>Data Analytics & BI</h3>
+                <p>
+                    Power BI, DAX, Looker Studio, Excel, Pandas,
+                    NumPy, EDA, KPI Reporting, Dashboard Development
+                </p>
+            </article>
 
-                <p>Business intelligence, reporting and analytical insights.</p>
+            <article class="skill-card">
+                <div class="skill-icon"><i class="fa-solid fa-brain"></i></div>
+                <h3>AI & Machine Learning</h3>
+                <p>
+                    Scikit-learn, TensorFlow, Keras, Random Forest,
+                    Isolation Forest, Autoencoders, Anomaly Detection
+                </p>
+            </article>
 
-                <div class="skill-tags">
-                    <span>Power BI</span>
-                    <span>DAX</span>
-                    <span>Looker Studio</span>
-                    <span>Tableau</span>
-                    <span>Pandas</span>
-                    <span>NumPy</span>
-                    <span>Microsoft Excel</span>
-                    <span>EDA</span>
-                    <span>KPI Reporting</span>
-                    <span>Data Visualization</span>
-                </div>
+            <article class="skill-card">
+                <div class="skill-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <h3>Generative AI</h3>
+                <p>
+                    LLM Fundamentals, Prompt Engineering,
+                    Retrieval-Augmented Generation (RAG),
+                    AI Application Concepts
+                </p>
+            </article>
 
-            </div>
-
-
-            <!-- AI AND MACHINE LEARNING -->
-            <div class="skill-card">
-
-                <div class="skill-icon">
-                    <i class="fas fa-brain"></i>
-                </div>
-
-                <h3>AI, Machine Learning & Deep Learning</h3>
-
-                <p>Machine learning algorithms and intelligent data solutions.</p>
-
-                <div class="skill-tags">
-                    <span>Machine Learning</span>
-                    <span>Deep Learning</span>
-                    <span>Scikit-learn</span>
-                    <span>TensorFlow</span>
-                    <span>Random Forest</span>
-                    <span>Isolation Forest</span>
-                    <span>Autoencoders</span>
-                    <span>Anomaly Detection</span>
-                    <span>Model Evaluation</span>
-                </div>
-
-            </div>
-
-
-            <!-- GENERATIVE AI -->
-            <div class="skill-card">
-
-                <div class="skill-icon">
-                    <i class="fas fa-wand-magic-sparkles"></i>
-                </div>
-
-                <h3>Generative AI (GenAI)</h3>
-
-                <p>Foundational knowledge of modern generative AI technologies.</p>
-
-                <div class="skill-tags">
-                    <span>Generative AI</span>
-                    <span>Large Language Models (LLMs)</span>
-                    <span>Retrieval-Augmented Generation (RAG)</span>
-                    <span>Prompt Engineering</span>
-                    <span>AI-powered Applications</span>
-                    <span>Embeddings</span>
-                    <span>Vector Databases</span>
-                    <span>LLM Integration</span>
-                    <span>AI Agents Fundamentals</span>
-                </div>
-
-            </div>
-
-
-            <!-- CLOUD -->
-            <div class="skill-card">
-
-                <div class="skill-icon">
-                    <i class="fas fa-cloud"></i>
-                </div>
-
+            <article class="skill-card">
+                <div class="skill-icon"><i class="fa-solid fa-cloud"></i></div>
                 <h3>Cloud & Data Platforms</h3>
+                <p>
+                    Google BigQuery, Databricks, AWS S3,
+                    Boto3, AWS CLI, GA4, MySQL
+                </p>
+            </article>
 
-                <p>Cloud services and platforms for data engineering workflows.</p>
-
-                <div class="skill-tags">
-                    <span>AWS</span>
-                    <span>Amazon S3</span>
-                    <span>AWS IAM</span>
-                    <span>Boto3</span>
-                    <span>AWS CLI</span>
-                    <span>Google Cloud Platform</span>
-                    <span>Google BigQuery</span>
-                    <span>Microsoft Azure</span>
-                    <span>Cloud Fundamentals</span>
-                </div>
-
-            </div>
-
-
-            <!-- DEVELOPMENT AND TOOLS -->
-            <div class="skill-card">
-
-                <div class="skill-icon">
-                    <i class="fas fa-code"></i>
-                </div>
-
+            <article class="skill-card">
+                <div class="skill-icon"><i class="fa-solid fa-code"></i></div>
                 <h3>Development & Tools</h3>
-
-                <p>Application development, databases and development tools.</p>
-
-                <div class="skill-tags">
-                    <span>FastAPI</span>
-                    <span>Streamlit</span>
-                    <span>MySQL</span>
-                    <span>REST APIs</span>
-                    <span>Git</span>
-                    <span>GitHub</span>
-                    <span>Jupyter Notebook</span>
-                    <span>Google Colab</span>
-                    <span>VS Code</span>
-                </div>
-
-            </div>
-
+                <p>
+                    FastAPI, Streamlit, Git, GitHub,
+                    REST APIs, Jupyter Notebook, Google Colab
+                </p>
+            </article>
 
         </div>
 
@@ -367,147 +266,148 @@
 </section>
 
 
-<!-- EXPERIENCE SECTION -->
-<section id="experience" class="section">
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
 
     <div class="container">
 
         <div class="section-heading">
-            <span class="section-subtitle">MY PROFESSIONAL JOURNEY</span>
-            <h2>Work <span>Experience</span></h2>
+            <p class="section-kicker">WHERE I'VE WORKED</p>
+            <h2>Professional <span>Experience</span></h2>
         </div>
-
 
         <div class="timeline">
 
+            <article class="timeline-item">
 
-            <div class="timeline-item">
+                <div class="timeline-marker"></div>
 
-                <div class="timeline-dot"></div>
+                <div class="timeline-card">
 
-                <div class="timeline-content">
+                    <div class="timeline-top">
+                        <div>
+                            <h3>Data Engineer</h3>
+                            <h4>Xorstack</h4>
+                        </div>
 
-                    <span class="timeline-date">September 2026 – Present</span>
-
-                    <h3>Data Engineer</h3>
-
-                    <h4>Xorstack</h4>
+                        <span class="date">Sep 2026 – Present</span>
+                    </div>
 
                     <ul>
                         <li>
                             Developed SQL-based data transformation workflows
-                            using Google BigQuery and GA4 application data.
+                            in Google BigQuery using GA4 application event data.
                         </li>
 
                         <li>
-                            Implemented data-quality rules and internal/external
-                            traffic classification.
+                            Implemented data-quality checks and
+                            internal-versus-external traffic classification.
                         </li>
 
                         <li>
-                            Built analytical reporting datasets for the
-                            Sumlink application.
-                        </li>
-
-                        <li>
-                            Developed and published Looker Studio dashboards
-                            for business reporting.
+                            Prepared analytics reporting datasets and
+                            supported Looker Studio dashboards.
                         </li>
                     </ul>
 
-                    <div class="experience-tags">
-                        <span>SQL</span>
+                    <div class="tags">
                         <span>BigQuery</span>
+                        <span>SQL</span>
                         <span>GA4</span>
                         <span>Looker Studio</span>
                     </div>
 
                 </div>
 
-            </div>
+            </article>
 
 
-            <div class="timeline-item">
+            <article class="timeline-item">
 
-                <div class="timeline-dot"></div>
+                <div class="timeline-marker"></div>
 
-                <div class="timeline-content">
+                <div class="timeline-card">
 
-                    <span class="timeline-date">March 2026 – August 2026</span>
+                    <div class="timeline-top">
+                        <div>
+                            <h3>Data Analyst Intern</h3>
+                            <h4>Dyashin Technosoft Pvt. Ltd.</h4>
+                        </div>
 
-                    <h3>Data Analyst Intern</h3>
-
-                    <h4>Dyashin Technosoft Pvt. Ltd.</h4>
+                        <span class="date">Mar 2026 – Aug 2026</span>
+                    </div>
 
                     <ul>
                         <li>
-                            Performed data cleaning, transformation and
-                            exploratory data analysis using Python and SQL.
+                            Used SQL and Python/Pandas for data preparation,
+                            analysis and reporting.
                         </li>
 
                         <li>
-                            Developed Power BI dashboards to monitor
-                            business KPIs and performance.
+                            Developed Power BI dashboards to monitor KPIs
+                            and communicate business insights.
                         </li>
 
                         <li>
-                            Optimized SQL queries and automated recurring
-                            reporting workflows.
+                            Supported reporting automation and improved
+                            recurring reporting workflows.
                         </li>
                     </ul>
 
-                    <div class="experience-tags">
-                        <span>Python</span>
+                    <div class="tags">
                         <span>SQL</span>
+                        <span>Python</span>
                         <span>Power BI</span>
-                        <span>ETL</span>
+                        <span>Excel</span>
                     </div>
 
                 </div>
 
-            </div>
+            </article>
 
 
-            <div class="timeline-item">
+            <article class="timeline-item">
 
-                <div class="timeline-dot"></div>
+                <div class="timeline-marker"></div>
 
-                <div class="timeline-content">
+                <div class="timeline-card">
 
-                    <span class="timeline-date">September 2025 – February 2026</span>
+                    <div class="timeline-top">
+                        <div>
+                            <h3>Machine Learning Intern</h3>
+                            <h4>Take It Smart (OPC) Pvt. Ltd.</h4>
+                        </div>
 
-                    <h3>Machine Learning Intern</h3>
-
-                    <h4>Take It Smart (OPC) Pvt. Ltd.</h4>
+                        <span class="date">Sep 2025 – Feb 2026</span>
+                    </div>
 
                     <ul>
                         <li>
-                            Worked on data preprocessing and transformation
-                            using Python and Pandas.
+                            Prepared and transformed datasets using
+                            Python and Pandas.
                         </li>
 
                         <li>
-                            Supported machine learning workflows and
-                            exploratory data analysis.
+                            Supported exploratory data analysis,
+                            visualisation and machine-learning workflows.
                         </li>
 
                         <li>
-                            Worked with data visualisation and model
-                            development activities.
+                            Worked with historical data to support
+                            model development and evaluation.
                         </li>
                     </ul>
 
-                    <div class="experience-tags">
+                    <div class="tags">
                         <span>Python</span>
                         <span>Pandas</span>
-                        <span>Machine Learning</span>
                         <span>Scikit-learn</span>
+                        <span>Machine Learning</span>
                     </div>
 
                 </div>
 
-            </div>
-
+            </article>
 
         </div>
 
@@ -516,246 +416,222 @@
 </section>
 
 
-<!-- PROJECTS SECTION -->
-<section id="projects" class="section projects-section">
+<!-- PROJECTS -->
+<section class="section section-alt" id="projects">
 
     <div class="container">
 
         <div class="section-heading">
-            <span class="section-subtitle">WHAT I HAVE BUILT</span>
+            <p class="section-kicker">SELECTED WORK</p>
             <h2>Featured <span>Projects</span></h2>
-            <p>Practical projects across Data Engineering, Analytics and AI.</p>
+        </div>
+
+        <div class="project-filters">
+
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="data">Data Engineering</button>
+            <button class="filter-btn" data-filter="analytics">Analytics</button>
+            <button class="filter-btn" data-filter="ai">AI & ML</button>
+            <button class="filter-btn" data-filter="development">Development</button>
+
         </div>
 
 
         <div class="projects-grid">
 
+            <article class="project-card" data-category="ai">
 
-            <!-- PROJECT 1 -->
-            <div class="project-card">
+                <div class="project-icon"><i class="fa-solid fa-industry"></i></div>
 
-                <div class="project-icon">
-                    <i class="fas fa-industry"></i>
-                </div>
-
-                <span class="project-category">AI / MACHINE LEARNING</span>
+                <div class="project-meta">AI / MACHINE LEARNING</div>
 
                 <h3>AnomAI – Industrial IoT Anomaly Detection</h3>
 
                 <p>
-                    An industrial IoT anomaly detection project using
-                    machine learning and deep learning approaches to
-                    identify unusual sensor patterns.
+                    An anomaly detection solution exploring sensor-data
+                    monitoring with machine-learning and deep-learning
+                    approaches, with a Streamlit interface.
                 </p>
 
-                <div class="project-tags">
+                <div class="tags">
                     <span>Python</span>
                     <span>Scikit-learn</span>
                     <span>TensorFlow</span>
                     <span>Streamlit</span>
                 </div>
 
-                <a href="https://github.com/AkshayGowda45"
-                   target="_blank" class="project-link">
-                    GitHub Profile <i class="fas fa-arrow-right"></i>
+                <a class="project-link" href="https://github.com/AkshayGowda45" target="_blank">
+                    GitHub Profile <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>
 
-            </div>
+            </article>
 
 
-            <!-- PROJECT 2 -->
-            <div class="project-card">
+            <article class="project-card" data-category="analytics">
 
-                <div class="project-icon">
-                    <i class="fas fa-shopping-cart"></i>
-                </div>
+                <div class="project-icon"><i class="fa-solid fa-cart-shopping"></i></div>
 
-                <span class="project-category">DATA ANALYTICS</span>
+                <div class="project-meta">DATA ANALYTICS</div>
 
                 <h3>QuickCommerce360</h3>
 
                 <p>
-                    A quick-commerce data intelligence platform
-                    involving data cleaning, ETL processing,
-                    SQL analysis and business intelligence reporting.
+                    Quick-commerce analytics platform using order,
+                    customer and marketing datasets to prepare insights
+                    and business dashboards.
                 </p>
 
-                <div class="project-tags">
+                <div class="tags">
                     <span>Python</span>
                     <span>Pandas</span>
                     <span>SQL</span>
-                    <span>MySQL</span>
                     <span>Power BI</span>
                 </div>
 
-                <a href="https://github.com/AkshayGowda45"
-                   target="_blank" class="project-link">
-                    GitHub Profile <i class="fas fa-arrow-right"></i>
+                <a class="project-link" href="https://github.com/AkshayGowda45" target="_blank">
+                    GitHub Profile <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>
 
-            </div>
+            </article>
 
 
-            <!-- PROJECT 3 -->
-            <div class="project-card">
+            <article class="project-card" data-category="data">
 
-                <div class="project-icon">
-                    <i class="fas fa-gamepad"></i>
-                </div>
+                <div class="project-icon"><i class="fa-solid fa-gamepad"></i></div>
 
-                <span class="project-category">PRODUCT ANALYTICS</span>
+                <div class="project-meta">PRODUCT ANALYTICS</div>
 
                 <h3>EzyGamers – Gaming Analytics</h3>
 
                 <p>
-                    Gaming product analytics using GA4 event data
-                    and BigQuery to analyse user behaviour,
-                    engagement and performance KPIs.
+                    Analysed GA4 gaming application events in BigQuery,
+                    classified internal and external traffic, and
+                    prepared product KPI reporting.
                 </p>
 
-                <div class="project-tags">
+                <div class="tags">
                     <span>GA4</span>
                     <span>BigQuery</span>
                     <span>SQL</span>
                     <span>Looker Studio</span>
                 </div>
 
-                <a href="https://ezygamers-dashboard.vercel.app/"
-                   target="_blank" class="project-link">
-                    View Dashboard <i class="fas fa-arrow-right"></i>
+                <a class="project-link" href="https://ezygamers-dashboard.vercel.app/" target="_blank">
+                    View Dashboard <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>
 
-            </div>
+            </article>
 
 
-            <!-- PROJECT 4 -->
-            <div class="project-card">
+            <article class="project-card" data-category="data">
 
-                <div class="project-icon">
-                    <i class="fas fa-database"></i>
-                </div>
+                <div class="project-icon"><i class="fa-solid fa-layer-group"></i></div>
 
-                <span class="project-category">DATA ENGINEERING</span>
+                <div class="project-meta">DATA ENGINEERING</div>
 
-                <h3>FoodFlow AI – Data Engineering Pipeline</h3>
+                <h3>FoodFlow AI – Data Pipeline</h3>
 
                 <p>
-                    A data engineering project involving dataset
-                    ingestion, cleaning, transformation, validation
-                    and processed data storage.
+                    Batch data pipeline project using downloaded datasets,
+                    with data cleaning, transformation, validation
+                    and processed CSV outputs.
                 </p>
 
-                <div class="project-tags">
+                <div class="tags">
                     <span>PySpark</span>
                     <span>Databricks</span>
                     <span>AWS S3</span>
-                    <span>Boto3</span>
-                    <span>Streamlit</span>
-                </div>
-
-                <a href="https://github.com/AkshayGowda45"
-                   target="_blank" class="project-link">
-                    GitHub Profile <i class="fas fa-arrow-right"></i>
-                </a>
-
-            </div>
-
-
-            <!-- PROJECT 5 -->
-            <div class="project-card">
-
-                <div class="project-icon">
-                    <i class="fas fa-chart-pie"></i>
-                </div>
-
-                <span class="project-category">BUSINESS INTELLIGENCE</span>
-
-                <h3>Retail Sales Analytics</h3>
-
-                <p>
-                    Retail data analysis involving data cleaning,
-                    SQL-based analysis, exploratory data analysis
-                    and interactive business dashboards.
-                </p>
-
-                <div class="project-tags">
                     <span>Python</span>
-                    <span>Pandas</span>
-                    <span>SQL</span>
-                    <span>Power BI</span>
                 </div>
 
-                <a href="https://github.com/AkshayGowda45"
-                   target="_blank" class="project-link">
-                    GitHub Profile <i class="fas fa-arrow-right"></i>
+                <a class="project-link" href="https://github.com/AkshayGowda45" target="_blank">
+                    GitHub Profile <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>
 
-            </div>
+            </article>
 
 
-            <!-- PROJECT 6 -->
-            <div class="project-card">
+            <article class="project-card" data-category="development">
 
-                <div class="project-icon">
-                    <i class="fas fa-cricket-bat-ball"></i>
-                </div>
+                <div class="project-icon"><i class="fa-solid fa-server"></i></div>
 
-                <span class="project-category">MACHINE LEARNING</span>
+                <div class="project-meta">BACKEND DEVELOPMENT</div>
 
-                <h3>Beyond Toss – Match Outcome Prediction</h3>
+                <h3>Product Management API</h3>
 
                 <p>
-                    A cricket match outcome prediction project
-                    using historical T20 data and supervised
-                    machine learning techniques.
+                    Built a local REST API application with FastAPI,
+                    request handling and JSON responses for
+                    product-related endpoints.
                 </p>
 
-                <div class="project-tags">
-                    <span>Python</span>
-                    <span>Pandas</span>
-                    <span>Scikit-learn</span>
-                    <span>Random Forest</span>
-                </div>
-
-                <a href="https://github.com/AkshayGowda45"
-                   target="_blank" class="project-link">
-                    GitHub Profile <i class="fas fa-arrow-right"></i>
-                </a>
-
-            </div>
-
-
-            <!-- PROJECT 7 -->
-            <div class="project-card">
-
-                <div class="project-icon">
-                    <i class="fas fa-code"></i>
-                </div>
-
-                <span class="project-category">BACKEND DEVELOPMENT</span>
-
-                <h3>Product Management Application</h3>
-
-                <p>
-                    A REST API application developed using FastAPI
-                    to implement product-related API endpoints
-                    and return structured JSON responses.
-                </p>
-
-                <div class="project-tags">
+                <div class="tags">
                     <span>Python</span>
                     <span>FastAPI</span>
                     <span>REST API</span>
                     <span>Uvicorn</span>
                 </div>
 
-                <a href="https://github.com/AkshayGowda45"
-                   target="_blank" class="project-link">
-                    GitHub Profile <i class="fas fa-arrow-right"></i>
+                <a class="project-link" href="https://github.com/AkshayGowda45" target="_blank">
+                    GitHub Profile <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>
 
-            </div>
+            </article>
 
+
+            <article class="project-card" data-category="ai">
+
+                <div class="project-icon"><i class="fa-solid fa-cricket-bat-ball"></i></div>
+
+                <div class="project-meta">MACHINE LEARNING</div>
+
+                <h3>Beyond Toss – Match Outcome Prediction</h3>
+
+                <p>
+                    Explored historical T20 cricket data and classification
+                    techniques to predict match outcomes using a
+                    Random Forest model.
+                </p>
+
+                <div class="tags">
+                    <span>Python</span>
+                    <span>Pandas</span>
+                    <span>Scikit-learn</span>
+                    <span>Random Forest</span>
+                </div>
+
+                <a class="project-link" href="https://github.com/AkshayGowda45" target="_blank">
+                    GitHub Profile <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+
+            </article>
+
+
+            <article class="project-card" data-category="analytics">
+
+                <div class="project-icon"><i class="fa-solid fa-chart-pie"></i></div>
+
+                <div class="project-meta">DATA ANALYTICS</div>
+
+                <h3>Retail Sales Analytics</h3>
+
+                <p>
+                    Performed exploratory analysis and reporting
+                    on retail sales data using Python, SQL and Power BI.
+                </p>
+
+                <div class="tags">
+                    <span>Python</span>
+                    <span>SQL</span>
+                    <span>MySQL</span>
+                    <span>Power BI</span>
+                </div>
+
+                <a class="project-link" href="https://github.com/AkshayGowda45" target="_blank">
+                    GitHub Profile <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+
+            </article>
 
         </div>
 
@@ -764,74 +640,83 @@
 </section>
 
 
-<!-- EDUCATION SECTION -->
-<section id="education" class="section">
+<!-- EDUCATION -->
+<section class="section" id="education">
 
     <div class="container">
 
         <div class="section-heading">
-            <span class="section-subtitle">ACADEMIC BACKGROUND</span>
+            <p class="section-kicker">ACADEMIC BACKGROUND</p>
             <h2>Education & <span>Certifications</span></h2>
         </div>
 
-
         <div class="education-grid">
 
-            <div class="education-card">
+            <article class="info-card">
 
-                <i class="fas fa-graduation-cap"></i>
-
-                <span>2024 – 2026</span>
+                <div class="info-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
 
                 <h3>Master of Computer Applications (MCA)</h3>
 
-                <p>SJB Institute of Technology, Bengaluru</p>
+                <h4>SJB Institute of Technology, Bengaluru</h4>
 
-                <strong>CGPA: 8.55</strong>
+                <p>2024 – 2026 <span class="score">CGPA: 8.55</span></p>
 
-            </div>
+            </article>
 
 
-            <div class="education-card">
+            <article class="info-card">
 
-                <i class="fas fa-university"></i>
-
-                <span>2021 – 2024</span>
+                <div class="info-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
 
                 <h3>Bachelor of Computer Applications (BCA)</h3>
 
-                <p>PES College, Mandya</p>
+                <h4>PES College, Mandya</h4>
 
-                <strong>CGPA: 8.11</strong>
+                <p>2021 – 2024 <span class="score">CGPA: 8.11</span></p>
 
-            </div>
+            </article>
 
         </div>
 
 
-        <div class="certifications">
+        <div class="cert-list">
 
-            <h3>Certifications</h3>
+            <div>
+                <i class="fa-solid fa-certificate"></i>
+                <span>
+                    <strong>Information Security and Secure System Engineering</strong>
+                    <small>Indian Institute of Technology Madras · Jan 2026</small>
+                </span>
+            </div>
 
-            <ul>
-                <li>
-                    Information Security and Secure System Engineering
-                    – IIT Madras (NPTEL), January 2026
-                </li>
+            <div>
+                <i class="fa-solid fa-certificate"></i>
+                <span>
+                    <strong>Data Science & Analytics</strong>
+                    <small>HP LIFE · Feb 2026</small>
+                </span>
+            </div>
 
-                <li>
-                    Data Science & Analytics – HP LIFE, February 2026
-                </li>
+            <div>
+                <i class="fa-solid fa-certificate"></i>
+                <span>
+                    <strong>Data Analytics Job Simulation</strong>
+                    <small>Deloitte Australia · Jan 2026</small>
+                </span>
+            </div>
 
-                <li>
-                    Deloitte Australia – Data Analytics Job Simulation,
-                    January 2026
-                </li>
-
-                <li>
-                    Data Analytics Basics for Everyone – IBM, July 2024
-                </li>
-            </ul>
+            <div>
+                <i class="fa-solid fa-certificate"></i>
+                <span>
+                    <strong>Data Analytics Basics for Everyone</strong>
+                    <small>IBM · Jul 2024</small>
+                </span>
+            </div>
 
         </div>
 
@@ -840,66 +725,66 @@
 </section>
 
 
-<!-- CONTACT SECTION -->
-<section id="contact" class="section contact-section">
+<!-- CONTACT -->
+<section class="section section-alt" id="contact">
 
     <div class="container">
 
         <div class="section-heading">
-            <span class="section-subtitle">LET'S CONNECT</span>
+
+            <p class="section-kicker">LET'S CONNECT</p>
+
             <h2>Get In <span>Touch</span></h2>
 
-            <p>
-                Interested in Data Engineering, AI Engineering
-                and Analytics opportunities. Let's connect!
+            <p class="section-subtitle">
+                Open to opportunities in Data Engineering,
+                Data Analytics and AI Engineering.
             </p>
+
         </div>
 
 
         <div class="contact-grid">
 
-            <a href="mailto:amgowda74@gmail.com" class="contact-card">
+            <a class="contact-card" href="mailto:amgowda74@gmail.com">
+                <i class="fa-regular fa-envelope"></i>
+                <span>
+                    <small>Email</small>
+                    <strong>amgowda74@gmail.com</strong>
+                </span>
+            </a>
 
-                <i class="fas fa-envelope"></i>
+            <a class="contact-card" href="tel:+918088538345">
+                <i class="fa-solid fa-phone"></i>
+                <span>
+                    <small>Phone</small>
+                    <strong>+91 80885 38345</strong>
+                </span>
+            </a>
 
-                <h3>Email</h3>
+            <a class="contact-card"
+               href="https://www.linkedin.com/in/akshay-gowda-a-m-388635343"
+               target="_blank">
 
-                <p>amgowda74@gmail.com</p>
+                <i class="fa-brands fa-linkedin"></i>
+
+                <span>
+                    <small>LinkedIn</small>
+                    <strong>Connect with me</strong>
+                </span>
 
             </a>
 
+            <a class="contact-card"
+               href="https://github.com/AkshayGowda45"
+               target="_blank">
 
-            <a href="tel:+918088538345" class="contact-card">
+                <i class="fa-brands fa-github"></i>
 
-                <i class="fas fa-phone"></i>
-
-                <h3>Phone</h3>
-
-                <p>+91 8088538345</p>
-
-            </a>
-
-
-            <a href="https://www.linkedin.com/in/akshay-gowda-a-m-388635343"
-               target="_blank" class="contact-card">
-
-                <i class="fab fa-linkedin"></i>
-
-                <h3>LinkedIn</h3>
-
-                <p>Connect professionally</p>
-
-            </a>
-
-
-            <a href="https://github.com/AkshayGowda45"
-               target="_blank" class="contact-card">
-
-                <i class="fab fa-github"></i>
-
-                <h3>GitHub</h3>
-
-                <p>Explore my work</p>
+                <span>
+                    <small>GitHub</small>
+                    <strong>Explore my work</strong>
+                </span>
 
             </a>
 
@@ -908,6 +793,8 @@
     </div>
 
 </section>
+
+</main>
 
 
 <!-- FOOTER -->
@@ -915,22 +802,19 @@
 
     <div class="container">
 
-        <h3>Akshay Gowda A M</h3>
+        <a class="brand" href="#home">AG<span>.</span></a>
 
-        <p>AI & Data Engineer | Data Engineering | Analytics | Generative AI</p>
+        <p>Designed & built by Akshay Gowda A M</p>
 
-        <p class="copyright">
-            © <span id="year"></span> Akshay Gowda A M. All Rights Reserved.
-        </p>
+        <span>© <span id="year"></span> All rights reserved.</span>
 
     </div>
 
 </footer>
 
 
-<!-- BACK TO TOP -->
-<button id="backToTop" class="back-to-top" aria-label="Back to top">
-    <i class="fas fa-arrow-up"></i>
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
 </button>
 
 
@@ -942,33 +826,58 @@
     const navLinks = document.getElementById("navLinks");
 
     menuToggle.addEventListener("click", () => {
-        navLinks.classList.toggle("active");
 
-        const icon = menuToggle.querySelector("i");
+        const open = navLinks.classList.toggle("open");
 
-        icon.classList.toggle("fa-bars");
-        icon.classList.toggle("fa-times");
+        menuToggle.setAttribute("aria-expanded", String(open));
+
+        menuToggle.innerHTML = open
+            ? '<i class="fa-solid fa-xmark"></i>'
+            : '<i class="fa-solid fa-bars"></i>';
+
     });
 
 
-    // Close mobile menu after clicking a link
-    document.querySelectorAll(".nav-links a").forEach(link => {
+    // Close menu after clicking navigation
+    navLinks.querySelectorAll("a").forEach(link => {
 
         link.addEventListener("click", () => {
-            navLinks.classList.remove("active");
 
-            const icon = menuToggle.querySelector("i");
+            navLinks.classList.remove("open");
 
-            icon.classList.add("fa-bars");
-            icon.classList.remove("fa-times");
+            menuToggle.setAttribute("aria-expanded", "false");
+
+            menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+
         });
 
     });
 
 
-    // Footer year
-    document.getElementById("year").textContent =
-        new Date().getFullYear();
+    // Project filters
+    document.querySelectorAll(".filter-btn").forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            document.querySelectorAll(".filter-btn").forEach(item => {
+                item.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            const filter = button.dataset.filter;
+
+            document.querySelectorAll(".project-card").forEach(card => {
+
+                card.hidden =
+                    filter !== "all" &&
+                    card.dataset.category !== filter;
+
+            });
+
+        });
+
+    });
 
 
     // Back to top
@@ -976,11 +885,7 @@
 
     window.addEventListener("scroll", () => {
 
-        if (window.scrollY > 300) {
-            backToTop.classList.add("show");
-        } else {
-            backToTop.classList.remove("show");
-        }
+        backToTop.classList.toggle("show", window.scrollY > 500);
 
     });
 
@@ -994,30 +899,9 @@
     });
 
 
-    // Scroll reveal animation
-    const revealElements = document.querySelectorAll(
-        ".skill-card, .project-card, .timeline-item, .education-card, .contact-card"
-    );
-
-    const observer = new IntersectionObserver((entries) => {
-
-        entries.forEach(entry => {
-
-            if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-                observer.unobserve(entry.target);
-            }
-
-        });
-
-    }, {
-        threshold: 0.12
-    });
-
-    revealElements.forEach(element => {
-        element.classList.add("reveal");
-        observer.observe(element);
-    });
+    // Current year
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
 
 </script>
 
