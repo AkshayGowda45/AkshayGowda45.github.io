@@ -3,833 +3,1103 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="author" content="Akshay Gowda A M">
-<meta name="description" content="Akshay Gowda A M - Data Engineer at Xorstack, specializing in data engineering, Generative AI, cloud data platforms and analytics.">
+<meta name="description" content="Akshay Gowda A M | AI & Data Engineer Portfolio">
+<title>Akshay Gowda A M | AI & Data Engineer</title>
 
-<title>Akshay Gowda A M | Data Engineer & AI Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-background:#070709;color:#f4f4f5;line-height:1.7;
-overflow-x:hidden
+:root {
+  --bg:#080b14;
+  --panel:rgba(18,25,42,.85);
+  --text:#f3f6ff;
+  --muted:#9aa8c1;
+  --blue:#71b7ff;
+  --cyan:#63e5d2;
+  --violet:#a78bfa;
+  --line:rgba(164,184,221,.14);
 }
-a{text-decoration:none;color:inherit}
-.container{width:min(1150px,92%);margin:auto}
-body:before{
-content:"";position:fixed;top:-250px;left:-200px;
-width:650px;height:650px;
-background:radial-gradient(circle,rgba(124,58,237,.15),transparent 70%);
-pointer-events:none;z-index:-1
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+html {scroll-behavior:smooth;scroll-padding-top:90px}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.7;
+  overflow-x:hidden;
 }
-body:after{
-content:"";position:fixed;right:-250px;top:300px;
-width:650px;height:650px;
-background:radial-gradient(circle,rgba(6,182,212,.08),transparent 70%);
-pointer-events:none;z-index:-1
+
+body:before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(ellipse at 15% 8%,rgba(58,112,207,.2),transparent 35%),
+    radial-gradient(ellipse at 88% 28%,rgba(126,82,214,.15),transparent 32%),
+    radial-gradient(ellipse at 55% 90%,rgba(42,174,168,.1),transparent 30%);
 }
+
+a {text-decoration:none;color:inherit}
+
+.container {width:min(1160px,91%);margin:auto}
+
+h1,h2,h3 {font-family:'Space Grotesk',sans-serif}
 
 /* NAVIGATION */
-nav{
-position:sticky;top:0;z-index:1000;
-background:rgba(7,7,9,.88);
-backdrop-filter:blur(18px);
-border-bottom:1px solid rgba(255,255,255,.07)
+
+header {
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:100;
+  background:rgba(8,11,20,.85);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
 }
-.nav-container{
-width:min(1150px,92%);margin:auto;min-height:72px;
-display:flex;align-items:center;justify-content:space-between;
-gap:20px
+
+nav {
+  height:75px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 }
-.logo{font-size:20px;font-weight:800}
-.logo span{color:#a78bfa}
-.nav-links{display:flex;gap:22px;flex-wrap:wrap}
-.nav-links a{font-size:12px;color:#a1a1aa;transition:.3s}
-.nav-links a:hover{color:#a78bfa}
+
+.logo {
+  font-size:22px;
+  font-weight:700;
+}
+
+.logo span {color:var(--cyan)}
+
+.nav-links {
+  display:flex;
+  gap:28px;
+}
+
+.nav-links a {
+  color:var(--muted);
+  font-size:14px;
+  transition:.3s;
+}
+
+.nav-links a:hover {color:var(--cyan)}
+
+.menu-btn {
+  display:none;
+  background:transparent;
+  color:white;
+  border:1px solid var(--line);
+  padding:9px 12px;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+/* BUTTONS */
+
+.btn {
+  display:inline-block;
+  padding:12px 20px;
+  border-radius:12px;
+  font-weight:700;
+  font-size:14px;
+  transition:.3s;
+  border:1px solid var(--line);
+}
+
+.btn:hover {
+  transform:translateY(-4px);
+  box-shadow:0 10px 30px rgba(99,229,210,.15);
+}
+
+.primary {
+  background:linear-gradient(110deg,var(--blue),var(--cyan));
+  color:#06121b;
+  border:none;
+}
+
+.secondary {
+  background:rgba(255,255,255,.04);
+}
 
 /* HERO */
-.hero{min-height:90vh;display:flex;align-items:center;padding:75px 0}
-.hero-grid{
-display:grid;grid-template-columns:1.15fr .85fr;
-align-items:center;gap:65px
-}
-.eyebrow{
-display:inline-block;padding:7px 13px;margin-bottom:22px;
-border:1px solid rgba(139,92,246,.3);
-border-radius:30px;background:rgba(139,92,246,.08);
-color:#c4b5fd;font-size:11px;font-weight:800;letter-spacing:1.5px
-}
-.hero h1{
-font-size:clamp(43px,6vw,72px);
-line-height:1.08;letter-spacing:-3px;margin-bottom:15px
-}
-.gradient-text{
-background:linear-gradient(100deg,#a78bfa,#8b5cf6,#22d3ee);
--webkit-background-clip:text;background-clip:text;color:transparent
-}
-.hero h2{font-size:23px;color:#d4d4d8;margin-bottom:22px}
-.hero-description{
-color:#a1a1aa;font-size:15px;max-width:650px;margin-bottom:27px
-}
-.hero-buttons,.social-links,.contact-links{
-display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px
-}
-.btn{
-display:inline-block;padding:11px 18px;border-radius:9px;
-font-size:12px;font-weight:750;transition:.3s
-}
-.btn-primary{background:#fff;color:#09090b}
-.btn-outline{
-border:1px solid rgba(255,255,255,.15);
-background:rgba(255,255,255,.03);color:white
-}
-.btn:hover{transform:translateY(-3px)}
-.social-links a{font-size:13px;color:#a1a1aa}
-.social-links a:hover{color:#a78bfa}
 
-/* PROFILE IMAGE */
-.profile-area{
-position:relative;display:flex;justify-content:center;
-align-items:center;min-height:480px
+.hero {
+  min-height:100vh;
+  padding:145px 0 80px;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  align-items:center;
+  gap:50px;
 }
-.profile-glow{
-position:absolute;width:350px;height:350px;border-radius:50%;
-background:radial-gradient(circle,rgba(139,92,246,.3),transparent 70%);
-filter:blur(15px)
+
+.kicker {
+  color:var(--cyan);
+  letter-spacing:3px;
+  text-transform:uppercase;
+  font-size:13px;
+  font-weight:700;
 }
-.profile-card{
-position:relative;width:330px;padding:12px;
-border-radius:25px;
-background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.02));
-border:1px solid rgba(255,255,255,.13);
-box-shadow:0 30px 80px rgba(0,0,0,.5)
+
+.hero h1 {
+  font-size:clamp(45px,7vw,85px);
+  line-height:1.08;
+  letter-spacing:-3px;
+  margin:20px 0;
 }
-.profile-image-container{
-height:390px;width:100%;overflow:hidden;border-radius:18px;
-background:#18181b
+
+.hero h1 span {
+  background:linear-gradient(100deg,var(--blue),var(--cyan),var(--violet));
+  -webkit-background-clip:text;
+  color:transparent;
 }
-.profile-image{
-width:100%;height:100%;object-fit:cover;object-position:center top
+
+.hero h2 {
+  font-size:23px;
+  margin-bottom:18px;
+  color:#d8e4f8;
 }
-.profile-info{padding:14px 7px 5px}
-.profile-info h3{font-size:19px}
-.profile-info p{font-size:12px;color:#a1a1aa}
-.availability{font-size:11px;color:#86efac;margin-top:8px}
+
+.hero p {
+  color:var(--muted);
+  max-width:650px;
+}
+
+.hero-buttons {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:28px;
+}
+
+.socials {
+  display:flex;
+  gap:22px;
+  margin-top:25px;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.socials a:hover {color:var(--cyan)}
+
+/* PROFILE CARD */
+
+.profile-area {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  min-height:400px;
+}
+
+.profile-card {
+  width:300px;
+  padding:15px;
+  border-radius:28px;
+  border:1px solid var(--line);
+  background:linear-gradient(145deg,#1e304e,#0d1321);
+  box-shadow:0 30px 80px rgba(0,0,0,.4);
+  transform:rotate(2deg);
+  transition:.4s;
+}
+
+.profile-card:hover {
+  transform:rotate(0deg) translateY(-8px);
+}
+
+.profile-photo {
+  height:290px;
+  border-radius:20px;
+  background:linear-gradient(145deg,#1a3150,#111a2b);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.profile-photo img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.initials {
+  font-size:65px;
+  font-weight:700;
+  color:var(--cyan);
+}
+
+.profile-caption {
+  padding:15px 5px 3px;
+  font-weight:700;
+}
+
+.profile-caption small {
+  color:var(--muted);
+  font-weight:400;
+}
+
+.float-tag {
+  position:absolute;
+  padding:12px 15px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#111a2b;
+  font-size:13px;
+  font-weight:700;
+}
+
+.float-tag.one {top:12%;right:0}
+.float-tag.two {bottom:12%;left:0;color:var(--cyan)}
 
 /* GENERAL SECTIONS */
-section{padding:90px 0}
-.section-heading{margin-bottom:38px;max-width:750px}
-.section-label{
-font-size:11px;letter-spacing:2px;font-weight:800;
-color:#a78bfa;margin-bottom:10px
-}
-.section-heading h2{
-font-size:clamp(29px,4vw,42px);
-letter-spacing:-1.5px;margin-bottom:12px
-}
-.section-heading p{color:#a1a1aa;font-size:14px}
 
-/* CARDS */
-.card,.project-card,.experience-card,.skill-card,.cert-card{
-padding:27px;border-radius:17px;
-background:rgba(255,255,255,.025);
-border:1px solid rgba(255,255,255,.08);
-transition:.3s
-}
-.card:hover,.project-card:hover,.experience-card:hover{
-transform:translateY(-4px);
-border-color:rgba(139,92,246,.35)
-}
-.card h3,.project-card h3,.experience-card h3{margin-bottom:10px}
-.card p,.project-card p,.experience-card p{
-color:#a1a1aa;font-size:13px;line-height:1.8
-}
-.about-grid,.projects-grid,.skills-grid{
-display:grid;grid-template-columns:repeat(2,1fr);gap:18px
+section {padding:85px 0}
+
+.section-heading {
+  margin-bottom:32px;
 }
 
-/* PROJECTS */
-.project-number{
-font-size:11px;color:#a78bfa;font-weight:800;
-letter-spacing:1px;margin-bottom:12px
+.section-heading small {
+  color:var(--cyan);
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-weight:700;
 }
-.project-card h3{font-size:20px}
-.tech-stack,.skill-list{
-display:flex;flex-wrap:wrap;gap:7px;margin:17px 0
-}
-.tech,.skill{
-padding:5px 10px;border-radius:7px;
-background:rgba(139,92,246,.09);
-border:1px solid rgba(139,92,246,.15);
-color:#c4b5fd;font-size:10px;font-weight:700
-}
-.project-link{font-size:12px;font-weight:800;color:#a78bfa}
-.project-link:hover{color:white}
 
-/* EXPERIENCE */
-.experience{display:flex;flex-direction:column;gap:16px}
-.experience-card{
-display:grid;grid-template-columns:190px 1fr;gap:25px
+.section-heading h2 {
+  font-size:clamp(30px,4vw,45px);
+  margin:10px 0;
 }
-.experience-date{font-size:12px;color:#a78bfa;font-weight:700}
-.company{font-size:13px;color:#c4b5fd;font-weight:700;margin-bottom:12px}
-.experience-card ul{padding-left:18px;margin-top:12px}
-.experience-card li{color:#a1a1aa;font-size:13px;margin-bottom:7px}
+
+.section-heading p {
+  color:var(--muted);
+}
+
+.card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:25px;
+  transition:.3s;
+  backdrop-filter:blur(15px);
+}
+
+.card:hover {
+  transform:translateY(-5px);
+  border-color:rgba(99,229,210,.35);
+}
+
+.muted {color:var(--muted)}
+
+/* ABOUT */
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:18px;
+}
+
+.about-copy p {
+  color:var(--muted);
+  margin-bottom:15px;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.stat strong {
+  display:block;
+  font:700 30px 'Space Grotesk';
+  color:var(--cyan);
+}
+
+.stat span {
+  font-size:13px;
+  color:var(--muted);
+}
 
 /* SKILLS */
-.skills-grid{grid-template-columns:repeat(3,1fr)}
-.skill-card h3{font-size:15px;margin-bottom:12px}
 
-/* WORKFLOW */
-.workflow{
-display:grid;grid-template-columns:repeat(4,1fr);gap:14px
+.skill-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
 }
-.workflow-card{
-padding:22px;border-radius:15px;
-background:rgba(255,255,255,.025);
-border:1px solid rgba(255,255,255,.08)
-}
-.workflow-card h3{font-size:16px;margin:8px 0}
-.workflow-card p{font-size:12px;color:#a1a1aa}
-.workflow-number{color:#a78bfa;font-size:12px;font-weight:800}
 
-/* EDUCATION AND CERTIFICATIONS */
-.education-list{display:flex;flex-direction:column;gap:15px}
-.certifications{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.cert-card{font-size:14px;font-weight:700}
-.cert-card span{display:block;color:#a1a1aa;font-size:12px;font-weight:400}
+.skill-card h3 {
+  margin-bottom:15px;
+  font-size:18px;
+}
+
+.skill-icon {
+  font-size:27px;
+  margin-bottom:12px;
+  color:var(--cyan);
+}
+
+.tags {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.tag {
+  padding:6px 11px;
+  border:1px solid var(--line);
+  border-radius:30px;
+  background:rgba(255,255,255,.04);
+  font-size:12px;
+  color:#c6d6ee;
+}
+
+/* EXPERIENCE */
+
+.experience-list {
+  display:grid;
+  gap:16px;
+}
+
+.experience {
+  display:grid;
+  grid-template-columns:210px 1fr;
+  gap:25px;
+}
+
+.date {
+  color:var(--cyan);
+  font-size:13px;
+  font-weight:700;
+}
+
+.company {
+  font-size:19px;
+  font-weight:700;
+  margin:5px 0;
+}
+
+.experience h3 {margin-bottom:8px}
+
+.experience p,
+.experience li {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.experience ul {padding-left:20px;margin-top:10px}
+
+.experience li {margin:6px 0}
+
+/* PROJECTS */
+
+.project-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+
+.project h3 {
+  font-size:22px;
+  margin:15px 0;
+}
+
+.project p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.project .tags {margin-top:18px}
+
+.project-label {
+  color:var(--cyan);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.project-link {
+  display:inline-block;
+  margin-top:20px;
+  color:var(--cyan);
+  font-weight:700;
+  font-size:14px;
+}
+
+/* EDUCATION */
+
+.education-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+.education-item {
+  padding:15px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.education-item:last-child {border:none}
+
+.education-item h3 {font-size:17px}
+
+.education-item p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.cert-list {
+  padding-left:20px;
+  color:var(--muted);
+}
+
+.cert-list li {
+  margin:12px 0;
+}
 
 /* CONTACT */
-.contact-box{
-padding:55px 25px;text-align:center;border-radius:22px;
-background:linear-gradient(135deg,rgba(139,92,246,.13),rgba(6,182,212,.05));
-border:1px solid rgba(255,255,255,.1)
-}
-.contact-box h2{font-size:36px;margin-bottom:12px}
-.contact-box p{color:#a1a1aa;font-size:14px;margin-bottom:22px}
-.contact-links{justify-content:center}
 
-footer{
-padding:27px 0;text-align:center;
-border-top:1px solid rgba(255,255,255,.08);
-color:#71717a;font-size:12px
+.contact {
+  text-align:center;
+  padding:55px 25px;
 }
 
-/* RESPONSIVE */
-@media(max-width:900px){
-.hero-grid{grid-template-columns:1fr;text-align:center}
-.hero-description{margin-left:auto;margin-right:auto}
-.hero-buttons,.social-links{justify-content:center}
-.profile-area{min-height:450px}
-.skills-grid{grid-template-columns:repeat(2,1fr)}
-.workflow{grid-template-columns:repeat(2,1fr)}
-.nav-container{flex-direction:column;padding:15px 0}
-.nav-links{justify-content:center;gap:13px}
+.contact h2 {
+  font-size:clamp(30px,5vw,48px);
+  margin:15px 0;
 }
-@media(max-width:600px){
-section{padding:65px 0}
-.hero h1{font-size:43px;letter-spacing:-2px}
-.hero h2{font-size:19px}
-.profile-card{width:290px}
-.profile-image-container{height:350px}
-.about-grid,.projects-grid,.skills-grid,.certifications{
-grid-template-columns:1fr
+
+.contact p {
+  color:var(--muted);
+  max-width:600px;
+  margin:0 auto 25px;
 }
-.experience-card{grid-template-columns:1fr;gap:10px}
-.workflow{grid-template-columns:1fr}
-.contact-box h2{font-size:28px}
+
+.contact-buttons {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+footer {
+  padding:25px 0;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  text-align:center;
+  font-size:13px;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+  opacity:0;
+  transform:translateY(25px);
+  transition:.7s;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+.back-top {
+  position:fixed;
+  bottom:22px;
+  right:22px;
+  background:var(--cyan);
+  color:#06121b;
+  border:0;
+  border-radius:12px;
+  padding:12px 16px;
+  cursor:pointer;
+  display:none;
+  z-index:90;
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+  .hero {
+    grid-template-columns:1fr;
+    padding-top:120px;
+  }
+
+  .profile-area {grid-row:1}
+
+  .about-grid,
+  .education-grid {grid-template-columns:1fr}
+
+  .skill-grid {grid-template-columns:repeat(2,1fr)}
+
+  .experience {grid-template-columns:1fr;gap:10px}
+}
+
+@media(max-width:600px) {
+  .menu-btn {display:block}
+
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:75px;
+    left:4%;
+    right:4%;
+    padding:18px;
+    background:#111a2b;
+    border:1px solid var(--line);
+    border-radius:15px;
+    flex-direction:column;
+    gap:15px;
+  }
+
+  .nav-links.open {display:flex}
+
+  .skill-grid,
+  .project-grid {grid-template-columns:1fr}
+
+  .hero h1 {letter-spacing:-2px}
+
+  section {padding:60px 0}
+
+  .profile-card {width:270px}
+  .profile-photo {height:260px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto!important;
+    transition:none!important;
+    animation:none!important;
+  }
+  .reveal {opacity:1;transform:none}
 }
 </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
-<nav>
-<div class="nav-container">
-<a href="#home" class="logo">AKSHAY<span>.</span></a>
-<div class="nav-links">
-<a href="#about">About</a>
-<a href="#projects">Projects</a>
-<a href="#ai-ml">AI/ML</a>
-<a href="#experience">Experience</a>
-<a href="#skills">Skills</a>
-<a href="#research">Research</a>
-<a href="#education">Education</a>
-<a href="#contact">Contact</a>
-</div>
-</div>
-</nav>
+<header>
+  <nav class="container">
+    <a href="#home" class="logo">AKSHAY<span>.</span></a>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+  </nav>
+</header>
+
+<main>
 
 <!-- HERO -->
-<section class="hero" id="home">
-<div class="container hero-grid">
 
-<div>
-<div class="eyebrow">DATA ENGINEER · GENERATIVE AI · ANALYTICS</div>
+<section class="container hero" id="home">
 
-<h1>Hi, I'm <span class="gradient-text">Akshay Gowda</span></h1>
+  <div>
+    <div class="kicker">AI & Data Engineer · Bengaluru, India</div>
 
-<h2>Data Engineer at Xorstack</h2>
+    <h1>Akshay<br><span>Gowda A M</span></h1>
 
-<p class="hero-description">
-MCA graduate specializing in Generative AI, with 1.3 years
-of combined experience in Data Engineering and Data Analytics.
-Currently working as a Data Engineer at Xorstack, building
-data transformation and product analytics workflows for the
-Sumlink application.
+    <h2>Turning Data Into Intelligence.</h2>
 
-Experienced in Python, SQL, Google BigQuery, GA4, AWS,
-ETL pipelines, data quality, analytics and dashboard development.
-Interested in building scalable data platforms and intelligent
-AI-driven solutions.
-</p>
+    <p>
+      MCA graduate with <strong>1.4 years of combined experience</strong>
+      across Data Engineering, Data Analytics and Machine Learning.
+      Building data transformation and analytics workflows using Python,
+      SQL, PySpark, Databricks, AWS and BigQuery, with a growing focus on
+      AI, LLMs, prompt engineering and RAG.
+    </p>
 
-<div class="hero-buttons">
-<a href="#experience" class="btn btn-primary">View Experience</a>
-<a href="#projects" class="btn btn-outline">Explore Projects</a>
-<a href="Akshay_Gowda_AM_Data_Engineer_Resume.pdf"
-target="_blank" class="btn btn-outline">Download Resume</a>
-</div>
+    <div class="hero-buttons">
+      <a href="mailto:amgowda74@gmail.com" class="btn primary">✉ Let's Talk</a>
+      <a href="https://github.com/AkshayGowda45" target="_blank" class="btn secondary">GitHub Profile ↗</a>
+    </div>
 
-<div class="social-links">
-<a href="https://github.com/AkshayGowda45" target="_blank">GitHub</a>
-<a href="https://www.linkedin.com/in/akshay-gowda-a-m-388635343" target="_blank">LinkedIn</a>
-<a href="mailto:amgowda74@gmail.com">Email</a>
-</div>
-</div>
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/akshay-gowda-a-m-388635343" target="_blank">LinkedIn ↗</a>
+      <a href="https://github.com/AkshayGowda45" target="_blank">GitHub ↗</a>
+      <a href="mailto:amgowda74@gmail.com">Email ↗</a>
+    </div>
+  </div>
 
-<!-- KEEP YOUR ORIGINAL PHOTO FILE NAME -->
-<div class="profile-area">
-<div class="profile-glow"></div>
-<div class="profile-card">
-<div class="profile-image-container">
-<img src="mypic.jpeg" alt="Akshay Gowda A M" class="profile-image">
-</div>
-<div class="profile-info">
-<h3>Akshay Gowda A M</h3>
-<p>Data Engineer | AI & Data Engineering</p>
-<div class="availability">● Open to opportunities</div>
-</div>
-</div>
-</div>
+  <div class="profile-area">
 
-</div>
+    <div class="profile-card">
+      <div class="profile-photo">
+        <span class="initials" id="initials">AG</span>
+        <img id="profileImage" src="profile.jpg" alt="Akshay Gowda A M" style="display:none">
+      </div>
+
+      <div class="profile-caption">
+        Akshay Gowda A M<br>
+        <small>AI & Data Engineer</small>
+      </div>
+    </div>
+
+    <div class="float-tag one">⚡ Data + AI</div>
+    <div class="float-tag two">1.4 Years Experience</div>
+
+  </div>
 </section>
 
 <!-- ABOUT -->
+
 <section id="about">
-<div class="container">
-<div class="section-heading">
-<div class="section-label">ABOUT ME</div>
-<h2>Engineering data into meaningful insights.</h2>
-<p>My professional focus is building reliable data workflows and analytical solutions.</p>
-</div>
+<div class="container reveal">
 
-<div class="about-grid">
-<div class="card">
-<h3>Professional Profile</h3>
-<p>
-MCA graduate with 1.3 years of combined experience across
-Data Engineering and Data Analytics. Currently working at
-Xorstack on data transformation and product analytics workflows
-for the Sumlink application.
-</p>
-</div>
+  <div class="section-heading">
+    <small>ABOUT ME</small>
+    <h2>Engineering With Purpose.</h2>
+    <p>Building reliable data systems and practical AI-powered solutions.</p>
+  </div>
 
-<div class="card">
-<h3>Technical Focus</h3>
-<p>
-Python, SQL, ETL development, Google BigQuery, GA4,
-AWS cloud storage, data validation, data modeling,
-business intelligence and Generative AI.
-</p>
-</div>
-</div>
-</div>
-</section>
+  <div class="about-grid">
 
-<!-- PROJECTS -->
-<section id="projects">
-<div class="container">
-<div class="section-heading">
-<div class="section-label">SELECTED PROJECTS</div>
-<h2>Building practical data solutions.</h2>
-<p>Hands-on projects across cloud data engineering, analytics and machine learning.</p>
-</div>
+    <div class="card about-copy">
+      <p>
+        I am an AI & Data Engineer with experience across data engineering,
+        analytics and machine learning. My work includes SQL-based data
+        transformations, data quality checks, analytics-ready datasets,
+        dashboard development and cloud-based data processing.
+      </p>
 
-<div class="projects-grid">
+      <p>
+        I have worked with application analytics data in BigQuery and built
+        project pipelines using Python, PySpark, Databricks and AWS S3.
+        I also have project experience in machine learning and anomaly
+        detection, alongside foundational knowledge of LLMs, prompt
+        engineering and Retrieval-Augmented Generation (RAG).
+      </p>
+    </div>
 
-<!-- FOODFLOW AWS PROJECT -->
-<div class="project-card">
-<div class="project-number">01 · CLOUD DATA ENGINEERING</div>
-<h3>FoodFlow AI – AWS Cloud Data Engineering</h3>
-<p>
-Built a Python-based data processing and cloud ingestion
-workflow for a food delivery dataset. Implemented data
-validation, configured AWS IAM access and integrated
-Boto3 and AWS CLI for S3 operations. Uploaded and verified
-32 processed CSV files, approximately 9.07 MB, in an AWS S3 data lake.
-</p>
-<div class="tech-stack">
-<span class="tech">Python</span>
-<span class="tech">AWS S3</span>
-<span class="tech">AWS IAM</span>
-<span class="tech">Boto3</span>
-<span class="tech">AWS CLI</span>
-<span class="tech">ETL</span>
-<span class="tech">Data Validation</span>
-</div>
-<a class="project-link" href="https://github.com/AkshayGowda45" target="_blank">Explore GitHub →</a>
-</div>
+    <div class="stats">
 
-<!-- SUMLINK -->
-<div class="project-card">
-<div class="project-number">02 · PRODUCT ANALYTICS</div>
-<h3>Sumlink – Product Analytics Workflows</h3>
-<p>
-Working on product analytics workflows for the Sumlink
-application. Using GA4 and Google BigQuery to transform
-application data, implement data-quality rules, distinguish
-internal traffic from external users and develop reporting
-layers and Looker Studio dashboards.
-</p>
-<div class="tech-stack">
-<span class="tech">Google BigQuery</span>
-<span class="tech">GA4</span>
-<span class="tech">SQL</span>
-<span class="tech">Data Quality</span>
-<span class="tech">Looker Studio</span>
-</div>
-<span class="project-link">Professional project at Xorstack</span>
-</div>
+      <div class="card stat">
+        <strong>1.4</strong>
+        <span>Years Combined Experience</span>
+      </div>
 
-<!-- QUICKCOMMERCE -->
-<div class="project-card">
-<div class="project-number">03 · DATA ANALYTICS</div>
-<h3>QuickCommerce360 – Data Intelligence Platform</h3>
-<p>
-Developed an analytics platform for quick-commerce data.
-Performed data cleaning, exploratory analysis, SQL-based
-analysis and dashboard development to generate insights
-from orders, customers and marketing records.
-</p>
-<div class="tech-stack">
-<span class="tech">Python</span>
-<span class="tech">Pandas</span>
-<span class="tech">SQL</span>
-<span class="tech">MySQL</span>
-<span class="tech">Power BI</span>
-<span class="tech">ETL</span>
-</div>
-<a class="project-link" href="https://github.com/AkshayGowda45" target="_blank">Explore GitHub →</a>
-</div>
+      <div class="card stat">
+        <strong>3</strong>
+        <span>Professional Experiences</span>
+      </div>
 
-<!-- RETAIL ANALYTICS -->
-<div class="project-card">
-<div class="project-number">04 · BUSINESS INTELLIGENCE</div>
-<h3>Retail Sales Analytics</h3>
-<p>
-Built an analytics solution to explore retail sales
-performance, identify business trends and present
-actionable insights through data visualization.
-</p>
-<div class="tech-stack">
-<span class="tech">SQL</span>
-<span class="tech">Python</span>
-<span class="tech">Power BI</span>
-<span class="tech">Excel</span>
-<span class="tech">Data Visualization</span>
-</div>
-<a class="project-link" href="https://github.com/AkshayGowda45" target="_blank">Explore GitHub →</a>
-</div>
+      <div class="card stat">
+        <strong>2+</strong>
+        <span>Featured Projects</span>
+      </div>
 
-</div>
-</div>
-</section>
+      <div class="card stat">
+        <strong>MCA</strong>
+        <span>Postgraduate Degree</span>
+      </div>
 
-<!-- AI AND MACHINE LEARNING -->
-<section id="ai-ml">
-<div class="container">
-<div class="section-heading">
-<div class="section-label">AI & MACHINE LEARNING</div>
-<h2>Applying AI to practical problems.</h2>
-<p>Selected machine learning and intelligent monitoring projects.</p>
-</div>
-
-<div class="projects-grid">
-
-<div class="project-card">
-<div class="project-number">01 · INDUSTRIAL AI</div>
-<h3>AnomAI – IIoT Anomaly Detection</h3>
-<p>
-AI-driven Industrial IoT project focused on detecting
-abnormal sensor behaviour and supporting equipment
-monitoring through machine learning techniques.
-</p>
-<div class="tech-stack">
-<span class="tech">Python</span>
-<span class="tech">Machine Learning</span>
-<span class="tech">Scikit-learn</span>
-<span class="tech">TensorFlow</span>
-<span class="tech">IoT</span>
-<span class="tech">Anomaly Detection</span>
-</div>
-<a class="project-link" href="https://github.com/AkshayGowda45" target="_blank">Explore GitHub →</a>
-</div>
-
-<div class="project-card">
-<div class="project-number">02 · PREDICTIVE MODELING</div>
-<h3>Beyond Toss – Match Outcome Prediction</h3>
-<p>
-Machine learning project using historical match data
-and a Random Forest classifier to explore match outcome
-prediction and model evaluation.
-</p>
-<div class="tech-stack">
-<span class="tech">Python</span>
-<span class="tech">Pandas</span>
-<span class="tech">Scikit-learn</span>
-<span class="tech">Random Forest</span>
-<span class="tech">Model Evaluation</span>
-</div>
-<a class="project-link" href="https://github.com/AkshayGowda45" target="_blank">Explore GitHub →</a>
-</div>
-
-</div>
-</div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience">
-<div class="container">
-<div class="section-heading">
-<div class="section-label">PROFESSIONAL EXPERIENCE</div>
-<h2>Experience across data and technology.</h2>
-</div>
-
-<div class="experience">
-
-<div class="experience-card">
-<div class="experience-date">2026 – Present<br>Current Role</div>
-<div>
-<h3>Data Engineer</h3>
-<div class="company">Xorstack · Bengaluru</div>
-<p>
-Currently building data transformation and analytics
-workflows for the Sumlink application.
-</p>
-<ul>
-<li>Develop SQL-based data transformation workflows in Google BigQuery using GA4 application data.</li>
-<li>Implement data-quality rules and validation for reliable reporting.</li>
-<li>Classify internal and external traffic to distinguish genuine user activity from testing traffic.</li>
-<li>Build the analytics reporting layer and publish Looker Studio dashboards.</li>
-</ul>
-<div class="tech-stack">
-<span class="tech">SQL</span>
-<span class="tech">BigQuery</span>
-<span class="tech">GA4</span>
-<span class="tech">Looker Studio</span>
-<span class="tech">Data Quality</span>
-</div>
-</div>
-</div>
-
-<div class="experience-card">
-<div class="experience-date">Data Analytics Internship</div>
-<div>
-<h3>Data Analyst Intern</h3>
-<div class="company">Dyashin Technosoft Pvt Ltd · Bengaluru</div>
-<p>
-Worked with SQL, Python, Pandas and Power BI for
-analytics and reporting. Developed data preparation
-and ETL workflows, optimized analytical queries and
-built dashboards to support business decisions.
-</p>
-</div>
-</div>
-
-<div class="experience-card">
-<div class="experience-date">Machine Learning Internship</div>
-<div>
-<h3>Machine Learning Intern</h3>
-<div class="company">Take It Smart (OPC) Pvt Ltd</div>
-<p>
-Worked on supervised machine learning workflows using
-Python and Scikit-learn. Performed data preparation,
-exploratory analysis, model training and evaluation.
-Developed the Beyond Toss match outcome prediction project.
-</p>
-</div>
-</div>
-
-</div>
+    </div>
+  </div>
 </div>
 </section>
 
 <!-- SKILLS -->
+
 <section id="skills">
-<div class="container">
-<div class="section-heading">
-<div class="section-label">TECHNICAL SKILLS</div>
-<h2>Technologies and tools.</h2>
-<p>Technical capabilities across data engineering, cloud, analytics and AI.</p>
-</div>
+<div class="container reveal">
 
-<div class="skills-grid">
+  <div class="section-heading">
+    <small>TECHNICAL EXPERTISE</small>
+    <h2>Skills & Technologies.</h2>
+    <p>My technical toolkit across data, cloud, analytics and AI.</p>
+  </div>
 
-<div class="skill-card">
-<h3>Data Engineering</h3>
-<div class="skill-list">
-<span class="skill">ETL</span>
-<span class="skill">Data Modeling</span>
-<span class="skill">Star Schema</span>
-<span class="skill">Data Warehousing</span>
-<span class="skill">Data Quality</span>
-<span class="skill">PySpark</span>
-<span class="skill">Databricks</span>
-</div>
-</div>
+  <div class="skill-grid">
 
-<div class="skill-card">
-<h3>Programming & SQL</h3>
-<div class="skill-list">
-<span class="skill">Python</span>
-<span class="skill">SQL</span>
-<span class="skill">MySQL</span>
-<span class="skill">Pandas</span>
-<span class="skill">NumPy</span>
-</div>
-</div>
+    <div class="card skill-card">
+      <div class="skill-icon">⌘</div>
+      <h3>Programming & Data</h3>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">SQL</span>
+        <span class="tag">PySpark</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">NumPy</span>
+        <span class="tag">MySQL</span>
+      </div>
+    </div>
 
-<div class="skill-card">
-<h3>Cloud & Data Platforms</h3>
-<div class="skill-list">
-<span class="skill">Google BigQuery</span>
-<span class="skill">AWS S3</span>
-<span class="skill">AWS IAM</span>
-<span class="skill">Boto3</span>
-<span class="skill">AWS CLI</span>
-<span class="skill">Azure Basics</span>
-</div>
-</div>
+    <div class="card skill-card">
+      <div class="skill-icon">⇄</div>
+      <h3>Data Engineering</h3>
+      <div class="tags">
+        <span class="tag">ETL / ELT</span>
+        <span class="tag">Data Pipelines</span>
+        <span class="tag">Data Ingestion</span>
+        <span class="tag">Data Cleaning</span>
+        <span class="tag">Data Validation</span>
+        <span class="tag">Data Modeling</span>
+      </div>
+    </div>
 
-<div class="skill-card">
-<h3>Analytics & BI</h3>
-<div class="skill-list">
-<span class="skill">Power BI</span>
-<span class="skill">DAX</span>
-<span class="skill">Looker Studio</span>
-<span class="skill">Excel</span>
-<span class="skill">Tableau</span>
-<span class="skill">GA4</span>
-</div>
-</div>
+    <div class="card skill-card">
+      <div class="skill-icon">☁</div>
+      <h3>Cloud & Platforms</h3>
+      <div class="tags">
+        <span class="tag">AWS S3</span>
+        <span class="tag">Boto3</span>
+        <span class="tag">AWS CLI</span>
+        <span class="tag">IAM</span>
+        <span class="tag">Databricks</span>
+        <span class="tag">BigQuery</span>
+      </div>
+    </div>
 
-<div class="skill-card">
-<h3>AI & Machine Learning</h3>
-<div class="skill-list">
-<span class="skill">Generative AI</span>
-<span class="skill">Machine Learning</span>
-<span class="skill">Scikit-learn</span>
-<span class="skill">TensorFlow</span>
-<span class="skill">Random Forest</span>
-<span class="skill">CNN</span>
-<span class="skill">NLP</span>
-<span class="skill">Anomaly Detection</span>
-</div>
-</div>
+    <div class="card skill-card">
+      <div class="skill-icon">▥</div>
+      <h3>Analytics & BI</h3>
+      <div class="tags">
+        <span class="tag">Power BI</span>
+        <span class="tag">DAX</span>
+        <span class="tag">Looker Studio</span>
+        <span class="tag">GA4</span>
+        <span class="tag">EDA</span>
+        <span class="tag">Streamlit</span>
+      </div>
+    </div>
 
-<div class="skill-card">
-<h3>Developer Tools</h3>
-<div class="skill-list">
-<span class="skill">Git</span>
-<span class="skill">GitHub</span>
-<span class="skill">Jupyter</span>
-<span class="skill">Google Colab</span>
-<span class="skill">VS Code</span>
-<span class="skill">Streamlit</span>
-</div>
-</div>
+    <div class="card skill-card">
+      <div class="skill-icon">✧</div>
+      <h3>AI & Machine Learning</h3>
+      <div class="tags">
+        <span class="tag">Scikit-learn</span>
+        <span class="tag">TensorFlow</span>
+        <span class="tag">Keras</span>
+        <span class="tag">Anomaly Detection</span>
+        <span class="tag">Feature Engineering</span>
+      </div>
+    </div>
 
-</div>
+    <div class="card skill-card">
+      <div class="skill-icon">◈</div>
+      <h3>Generative AI & Tools</h3>
+      <div class="tags">
+        <span class="tag">LLM Fundamentals</span>
+        <span class="tag">Prompt Engineering</span>
+        <span class="tag">RAG Concepts</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">Git</span>
+        <span class="tag">GitHub</span>
+      </div>
+    </div>
+
+  </div>
 </div>
 </section>
 
-<!-- ENGINEERING APPROACH -->
-<section id="workflow">
-<div class="container">
-<div class="section-heading">
-<div class="section-label">ENGINEERING APPROACH</div>
-<h2>From raw data to business value.</h2>
-</div>
+<!-- EXPERIENCE -->
 
-<div class="workflow">
-<div class="workflow-card">
-<div class="workflow-number">01</div>
-<h3>Understand</h3>
-<p>Understand business requirements, data sources and KPIs.</p>
-</div>
-<div class="workflow-card">
-<div class="workflow-number">02</div>
-<h3>Ingest</h3>
-<p>Extract data from source systems and prepare reliable datasets.</p>
-</div>
-<div class="workflow-card">
-<div class="workflow-number">03</div>
-<h3>Transform</h3>
-<p>Clean, validate, transform and model data for analytics.</p>
-</div>
-<div class="workflow-card">
-<div class="workflow-number">04</div>
-<h3>Deliver</h3>
-<p>Publish dashboards, insights and intelligent data solutions.</p>
-</div>
-</div>
+<section id="experience">
+<div class="container reveal">
+
+  <div class="section-heading">
+    <small>CAREER JOURNEY</small>
+    <h2>Professional Experience.</h2>
+    <p>My journey across data engineering, analytics and machine learning.</p>
+  </div>
+
+  <div class="experience-list">
+
+    <div class="card experience">
+      <div>
+        <div class="date">SEP 2026 — PRESENT</div>
+        <div class="company">Xorstack</div>
+        <div class="muted">Bengaluru, India</div>
+      </div>
+
+      <div>
+        <h3>Data Engineer</h3>
+        <p>SQL · Google BigQuery · GA4 · Looker Studio</p>
+        <ul>
+          <li>Build SQL-based data transformation workflows using GA4 application event data in Google BigQuery.</li>
+          <li>Implement data-quality rules and internal/external traffic classification to improve reporting reliability.</li>
+          <li>Develop analytics reporting datasets for the Sumlink application and publish Looker Studio dashboards.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card experience">
+      <div>
+        <div class="date">MAR 2026 — AUG 2026</div>
+        <div class="company">Dyashin Technosoft</div>
+        <div class="muted">Bengaluru, India</div>
+      </div>
+
+      <div>
+        <h3>Data Analyst Intern</h3>
+        <p>SQL · Python · Pandas · Power BI · DAX</p>
+        <ul>
+          <li>Analysed sales data using SQL joins, CTEs and window functions to identify business trends.</li>
+          <li>Prepared datasets and performed exploratory analysis using Python and Pandas.</li>
+          <li>Created Power BI KPI dashboards and automated reporting workflows, reducing manual reporting effort by 35%.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card experience">
+      <div>
+        <div class="date">SEP 2025 — FEB 2026</div>
+        <div class="company">Take It Smart</div>
+        <div class="muted">Bengaluru, India</div>
+      </div>
+
+      <div>
+        <h3>Machine Learning Intern</h3>
+        <p>Python · Pandas · Jupyter · Data Analysis</p>
+        <ul>
+          <li>Cleaned and transformed datasets using Python and Pandas for machine learning and analytics workflows.</li>
+          <li>Automated recurring reporting tasks and created visualisations for stakeholder insights.</li>
+          <li>Contributed to workflow improvements that reduced ad-hoc reporting requests by 30%.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
 </div>
 </section>
 
-<!-- RESEARCH -->
-<section id="research">
-<div class="container">
-<div class="section-heading">
-<div class="section-label">RESEARCH & PUBLICATIONS</div>
-<h2>Academic research in Artificial Intelligence.</h2>
-<p>Research work from my MCA academic journey.</p>
-</div>
+<!-- PROJECTS -->
 
-<div class="project-card">
-<div class="project-number">IEEE-APPROVED RESEARCH PAPER</div>
+<section id="projects">
+<div class="container reveal">
 
-<h3>
-A Hybrid Deep Learning Approach for Emotion Detection
-using CNN and NLP Techniques
-</h3>
+  <div class="section-heading">
+    <small>MY WORK</small>
+    <h2>Featured Projects.</h2>
+    <p>Hands-on work across data engineering, cloud processing and machine learning.</p>
+  </div>
 
-<p>
-Research focused on a hybrid deep learning approach
-for emotion detection, combining Convolutional Neural
-Networks (CNN) and Natural Language Processing (NLP)
-techniques to identify emotional signals from text-based data.
-</p>
+  <div class="project-grid">
 
-<div class="tech-stack">
-<span class="tech">Artificial Intelligence</span>
-<span class="tech">Deep Learning</span>
-<span class="tech">CNN</span>
-<span class="tech">NLP</span>
-<span class="tech">Emotion Detection</span>
-</div>
+    <div class="card project">
+      <div class="project-label">AI · MACHINE LEARNING · IIoT</div>
 
-<p>
-<strong>Publication status:</strong> IEEE-approved, as provided.
-</p>
+      <h3>AnomAI — Industrial IoT Anomaly Detection</h3>
 
-</div>
+      <p>
+        Built an industrial sensor anomaly-detection workflow with preprocessing,
+        missing-value handling, feature scaling and statistical feature engineering.
+        Used Isolation Forest and an Autoencoder with reconstruction-error analysis;
+        project results reported 96% accuracy.
+      </p>
+
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">Scikit-learn</span>
+        <span class="tag">TensorFlow</span>
+        <span class="tag">Streamlit</span>
+      </div>
+
+      <a class="project-link" href="https://github.com/AkshayGowda45" target="_blank">
+        Explore on GitHub ↗
+      </a>
+    </div>
+
+    <div class="card project">
+      <div class="project-label">DATA ENGINEERING · CLOUD</div>
+
+      <h3>FoodFlow AI — Cloud Data Pipeline</h3>
+
+      <p>
+        Created a modular ETL workflow for a 32-file food-delivery dataset,
+        including schema checks, missing-value handling, deduplication and
+        transformations. Processed data with Databricks / PySpark, validated
+        outputs and uploaded processed CSV files to Amazon S3.
+      </p>
+
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">PySpark</span>
+        <span class="tag">Databricks</span>
+        <span class="tag">AWS S3</span>
+        <span class="tag">Boto3</span>
+      </div>
+
+      <a class="project-link" href="https://github.com/AkshayGowda45" target="_blank">
+        Explore on GitHub ↗
+      </a>
+    </div>
+
+  </div>
 </div>
 </section>
 
 <!-- EDUCATION -->
+
 <section id="education">
-<div class="container">
-<div class="section-heading">
-<div class="section-label">EDUCATION</div>
-<h2>Academic background.</h2>
-</div>
+<div class="container reveal">
 
-<div class="education-list">
+  <div class="section-heading">
+    <small>ACADEMIC BACKGROUND</small>
+    <h2>Education & Certifications.</h2>
+  </div>
 
-<div class="experience-card">
-<div class="experience-date">2024 – 2026</div>
-<div>
-<h3>Master of Computer Applications (MCA)</h3>
-<div class="company">SJB Institute of Technology · Bengaluru</div>
-<p>
-Specialization: Generative Artificial Intelligence (GenAI).
-Academic focus on artificial intelligence, machine learning,
-data analytics and advanced computing concepts.
-</p>
-</div>
-</div>
+  <div class="education-grid">
 
-<div class="experience-card">
-<div class="experience-date">2021 – 2024</div>
-<div>
-<h3>Bachelor of Computer Applications (BCA)</h3>
-<div class="company">PES Science, Arts and Commerce College · Mandya</div>
-<p>
-Undergraduate education in computer applications,
-programming fundamentals and information technology.
-</p>
-</div>
-</div>
+    <div class="card">
 
-</div>
-</div>
-</section>
+      <div class="education-item">
+        <h3>Master of Computer Applications (MCA)</h3>
+        <p>SJB Institute of Technology · 2024–2026</p>
+        <p>CGPA: 8.55 / 10</p>
+      </div>
 
-<!-- CERTIFICATIONS -->
-<section id="certifications">
-<div class="container">
-<div class="section-heading">
-<div class="section-label">CERTIFICATIONS</div>
-<h2>Continuous learning.</h2>
-</div>
+      <div class="education-item">
+        <h3>Bachelor of Computer Applications (BCA)</h3>
+        <p>PES College, Mandya · 2021–2024</p>
+        <p>CGPA: 8.11 / 10</p>
+      </div>
 
-<div class="certifications">
-<div class="cert-card">
-Deloitte Australia
-<span>Data Analytics Job Simulation · Forage</span>
-</div>
-<div class="cert-card">
-HP LIFE
-<span>Data Science & Analytics</span>
-</div>
-<div class="cert-card">
-IBM
-<span>Professional Certification</span>
-</div>
-</div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:15px">Certifications</h3>
+
+      <ul class="cert-list">
+        <li>Information Security and Secure System Engineering — IIT Madras / NPTEL (Jan 2026)</li>
+        <li>Data Science & Analytics — HP LIFE (Feb 2026)</li>
+        <li>Data Analytics Job Simulation — Deloitte Australia / Forage (Jan 2026)</li>
+        <li>Data Analytics Basics for Everyone — IBM (Jul 2024)</li>
+      </ul>
+    </div>
+
+  </div>
 </div>
 </section>
 
 <!-- CONTACT -->
+
 <section id="contact">
-<div class="container">
-<div class="contact-box">
-<div class="section-label">LET'S CONNECT</div>
-<h2>Let's build something with data.</h2>
-<p>
-Open to opportunities in Data Engineering, AI Data Engineering,
-Analytics Engineering, Data Analytics and applied AI.
-</p>
+<div class="container reveal">
 
-<div class="contact-links">
-<a href="mailto:amgowda74@gmail.com" class="btn btn-primary">Email Me</a>
+  <div class="card contact">
 
-<a href="https://www.linkedin.com/in/akshay-gowda-a-m-388635343"
-target="_blank" rel="noopener noreferrer"
-class="btn btn-outline">LinkedIn</a>
+    <div class="kicker">LET'S CONNECT</div>
 
-<a href="https://github.com/AkshayGowda45"
-target="_blank" rel="noopener noreferrer"
-class="btn btn-outline">GitHub</a>
+    <h2>Let's Build Something<br><span style="color:var(--cyan)">Meaningful.</span></h2>
 
-<a href="Akshay_Gowda_AM_Data_Engineer_Resume.pdf"
-target="_blank" class="btn btn-outline">Download Resume</a>
-</div>
-</div>
+    <p>
+      I'm open to opportunities in AI & Data Engineering,
+      Data Engineering and Data Analytics.
+      Feel free to connect with me.
+    </p>
+
+    <div class="contact-buttons">
+
+      <a href="mailto:amgowda74@gmail.com" class="btn primary">
+        ✉ amgowda74@gmail.com
+      </a>
+
+      <a href="tel:+918088538345" class="btn secondary">
+        ☎ +91 8088538345
+      </a>
+
+      <a href="https://www.linkedin.com/in/akshay-gowda-a-m-388635343"
+         target="_blank" class="btn secondary">
+        LinkedIn ↗
+      </a>
+
+    </div>
+
+  </div>
 </div>
 </section>
 
-<!-- FOOTER -->
+</main>
+
 <footer>
-<div class="container">
-© 2026 Akshay Gowda A M · Data Engineer · AI & Data Engineering
-</div>
+  <div class="container">
+    © <span id="year"></span> Akshay Gowda A M. All rights reserved.
+  </div>
 </footer>
+
+<button class="back-top" id="backTop">↑</button>
+
+<script>
+
+// MOBILE NAVIGATION
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  menuBtn.textContent =
+    navLinks.classList.contains("open") ? "✕" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.textContent = "☰";
+  });
+});
+
+// PROFILE PHOTO
+
+const profileImage = document.getElementById("profileImage");
+
+profileImage.addEventListener("load", () => {
+  profileImage.style.display = "block";
+  document.getElementById("initials").style.display = "none";
+});
+
+profileImage.addEventListener("error", () => {
+  profileImage.style.display = "none";
+});
+
+// SCROLL ANIMATIONS
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+// BACK TO TOP
+
+const backTop = document.getElementById("backTop");
+
+window.addEventListener("scroll", () => {
+  backTop.style.display = window.scrollY > 500 ? "block" : "none";
+});
+
+backTop.addEventListener("click", () => {
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+// CURRENT YEAR
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+</script>
 
 </body>
 </html>
